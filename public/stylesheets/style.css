@@ -1,8 +1,11 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+
+.bg-image {
+  background-image: url('../images/space.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
-a {
-  color: #00B7FF;
+.lightning {
+  filter: drop-shadow(8px 8px 8px black);
 }
