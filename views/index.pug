@@ -10,11 +10,11 @@ block content
     .d-flex.justify-content-center.gap-3.my-5
       button.btn.btn-outline-info.btn-lg(type='button') Download
       a.btn.btn-outline-secondary.btn-lg(href='#asd') How it works?
-  .container-fluid.p-5.vh-100.border-white.border-3.border-top.bg-secondary-subtle.bg-image.d-flex.justify-content-center.flex-column.align-items-center
+  .container-fluid.p-5.vh-100.border-white.border-3.bg-secondary-subtle.bg-image.d-flex.justify-content-center.flex-column.align-items-center
     img.img-fluid(src='images/laptop.png')
     .display-5.fw-bold.text-white.my-3.lightning Play the game easier with
       span.text-info.fst-italic  WUBOT
-  .container-fluid.p-5.border-white.border-3.border-top
+  .container-fluid.p-5.border-white.border-3.border-top.bg-info.text-white
     .display-5.fw-bold.text-center.text-white(id='asd') Features
     .row.row-cols-1.row-cols-md-3.row-cols-lg-3.g-4.py-5.w-75.mx-auto.justify-content-center
       .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 500px;") 
@@ -35,21 +35,21 @@ block content
           path(d='M14 4a4 4 0 1 1-8 0 4 4 0 0 1 8 0z')
         h3.fw-semibold.mb-0.fs-4.text-white Customizable
         p.fs-5.fw-light You have the choice of configure everything as you like between sessions, working map, type of npc, ammo for each npc, refinery, enrichment and more.
-  .container.my-5
+  .container-fluid.p-5.border-white.border-3.bg-black
     .display-5.fw-bold.text-center.text-white Success statistics
-    .row.row-cols-1.row-cols-sm-2.row-cols-md-2.row-cols-lg-4.g-4.py-5.text-center
-      .col.d-flex.flex-column.align-items-center.gap-2
-        h3.fw-semibold.mb-0.fs-4 +50,000,000
-          p.fs-5.fw-light Collections
-      .col.d-flex.flex-column.align-items-center.gap-2
-        h3.fw-semibold.mb-0.fs-4 +15,000,000
-          p.fs-5.fw-light NPC Killed
-      .col.d-flex.flex-column.align-items-center.gap-2
-        h3.fw-semibold.mb-0.fs-4 +10,000
-          p.fs-5.fw-light Repaired ships
-      .col.d-flex.flex-column.align-items-center.gap-2
-        h3.fw-semibold.mb-0.fs-4 +50,000
-          p.fs-5.fw-light Running hours
+    .row.row-cols-1.row-cols-sm-2.row-cols-md-2.row-cols-lg-4.g-4.py-5.text-center.mx-auto.justify-content-center.font-monospace.text-white
+      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
+        h3.mb-0.fs-1 +50,000,000
+          p.fs-5 Collections
+      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
+        h3.mb-0.fs-1 +4,500
+          p.fs-5 Users
+      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
+        h3.mb-0.fs-1 +15,000,000
+          p.fs-5 NPC Killed
+      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
+        h3.mb-0.fs-1 +50,000
+          p.fs-5 Running hours
   .container.my-5
     .display-5.fw-bold.text-center.text-white Pricing plans
     .row.row-cols-1.row-cols-md-3.mb-3.text-center.my-5
