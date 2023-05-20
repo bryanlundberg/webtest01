@@ -15,18 +15,24 @@ html(data-bs-theme="dark")
           h2.p-0.m-0.text-info.fw-lighter WUBOT
         ul.nav.col-12.col-md-auto.mb-2.justify-content-center.mb-md-0
 
-        .col-md-3.text-end.d-flex.align-items-center.justify-content-center
-          a.btn.btn-outline-info.me-2(type='button') Sign In
+        .col-md-3.text-end
+          a.btn.btn-outline-info.me-2(href='./auth/discord') Login
+          button.btn.btn-info.dropdown-toggle(data-bs-toggle='dropdown' aria-expanded='false')
+            | Username
+          ul.dropdown-menu.dropdown-menu-dark
+            li
+              a.dropdown-item(href='/dashboard') Dashboard
+            li
+              a.dropdown-item(href='/status') Status
+            li
+              a.dropdown-item(href='/pricing') Pricing
+            li
+              a.dropdown-item(href='/faq') FAQ
+            li
+              a.dropdown-item(href='#') Join discord
+            li
+              hr.dropdown-divider
+            li
+              a.dropdown-item(href='/logout') Logout
 
     block content
-
-    .container.my-3
-      hr
-      .d-flex.justify-content-between
-        a(href="#") © 2023 WUBOT
-          img(src='../images/logo.png' width="26px" height="26px")
-        .d-flex.gap-3
-          a(href='#') T&C
-          a(href='#') Features
-          a(href='#') Pricing
-          a(href='#') About
