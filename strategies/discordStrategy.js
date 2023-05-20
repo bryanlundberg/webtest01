@@ -27,7 +27,6 @@ passport.use(
     async (accessToken, refreshToken, profile, done) => {
       try {
         const user = await User.findOne({ discordId: profile.id });
-        console.log(profile, user)
         if (user) return done(null, user);
 
         const newUser = new User({

@@ -12,7 +12,12 @@ router.get('/auth/discord', passport.authenticate('discord'));
 router.get('/auth/discord/callback', passport.authenticate('discord', {
     failureRedirect: '/'
 }), function(req, res) {
-    res.redirect('/secretstuff') // Successful auth
+    console.log(req.user.discordId, req.user.username, req.user.guilds)
+    res.send({
+      discordId: req.user.discordId, 
+      discordUsername: req.user.username, 
+      discordGuilds: req.user.guilds
+    }) // Successful auth
 });
 
 module.exports = router;
