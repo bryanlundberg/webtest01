@@ -7,6 +7,15 @@ router.get('/', (req, res, next) => {
   res.render('index', { title: 'WUBOT' });
 });
 
+router.get('/logout', (req, res) => {
+  req.logout(function (err) {
+    if (err) {
+      return next(err);
+    }
+    res.redirect("/");
+  });
+})
+
 router.get('/dashboard', isAuthorized, (req, res, next) => {
   res.render('dashboard', { title: 'WUBOT' });
 });
@@ -23,11 +32,6 @@ router.get('/auth/discord/callback', passport.authenticate('discord', {
     failureRedirect: '/'
 }), (req, res) => {
     res.redirect('/dashboard');
-})
-
-router.get("/logout", isAuthorized, (req, res) => {
-  req.logout()
-  res.redirect("/")
 })
 
 module.exports = router;

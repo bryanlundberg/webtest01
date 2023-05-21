@@ -4,7 +4,6 @@ const MongoStore = require("connect-mongo");
 const createError = require('http-errors');
 const express = require('express');
 const path = require('path');
-const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const session = require('express-session')
 const passport = require('passport')
@@ -23,7 +22,6 @@ app.set('view engine', 'pug');
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 
@@ -37,14 +35,14 @@ app.use(
     },
     saveUninitialized: false,
     resave: false,
-    name: "fazt-discord-oauth2",
+    name: "gdsgfdsgfdsgf",
     store: MongoStore.create({
       mongoUrl: MONGODB_URI,
     }),
   })
-);
-app.use(passport.initialize());
-app.use(passport.session());
+)
+app.use(passport.initialize())
+app.use(passport.session())
 
 // Global variables
 app.use((req, res, next) => {
