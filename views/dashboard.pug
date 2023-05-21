@@ -1,13 +1,32 @@
 extends layout
 
 block content
-    .container
-        .d-flex.justify-content-center.my-5
-            a.btn.btn-light.d-flex.align-items-center.justify-content-center.gap-2(role="button") 
-                svg.bi.bi-google(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
-                    path(d='M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z')
-                span.d-inline-block Download
-        .card.border-success.mb-3.text-center.bg-primary-subtle
-            .card-header Tier: Deluxe - 28 days
-            .card-body
-                p NFJD-454VD-DFWF-SDFA-FJ89
+    .container.text-white
+        .row.mx-auto
+            .col-sm-1.col-md-4
+                .card.border-light-subtle.mb-3.p-3
+                    img.object-fit-sm-contain.border.rounded-5.m-2(src='images/madz.jpg')
+                    .card-header.fw-bold Account details
+                    .card-body.fw-bold
+                        p UserId: 
+                            span.fw-normal DKSJDKSDSA
+                        p Username: 
+                            span.fw-normal DKSJDKSDSA
+                        p Email: 
+                            span.fw-normal DKSJDKSDSA
+                        p Registration date: 
+                            span.fw-normal 2023:04:12 12:34:55
+
+            .col-sm-1.col-md-8
+                .card.border-light-subtle.mb-3.gap-3
+                    .card-header.fw-bold Token status
+                    .card-body
+
+                        .card.border-success.mb-3.text-center.bg-primary-subtle
+                            .card-header.fw-bold Tier: Deluxe - 28 days
+                            .card-body.d-flex
+                                input.form-control(type='text' value='CEDWKHJRGH39487RTGEISJHUOVYIGDAWS98765R93WQGC9GDFR84367GTR498FDWO8HFD8674W528359457438756GUHFDSOIGH876FSDTOS867' aria-label='Disabled input example' disabled='' readonly='')
+                                a.btn.d-flex.align-items-center.justify-content-center.gap-2(role="button") 
+                                    svg.bi.bi-clipboard2(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
+                                        path(d='M3.5 2a.5.5 0 0 0-.5.5v12a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-12a.5.5 0 0 0-.5-.5H12a.5.5 0 0 1 0-1h.5A1.5 1.5 0 0 1 14 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-12A1.5 1.5 0 0 1 3.5 1H4a.5.5 0 0 1 0 1h-.5Z')
+                                        path(d='M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5Z')

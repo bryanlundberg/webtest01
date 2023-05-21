@@ -1,30 +1,26 @@
 extends layout
 
 block content
-  .container-fluid.d-flex.flex-column.justify-content-center.align-items-center.my-3
-    img.img-fluid.my-3(src='images/laptop.png')
-    p.fs-5.w-75.text-center.fst-italic We created everything you need, leave the boring work to us.
-  .container-fluid.border-white.border-3.border-top
-  .container-fluid.p-5.border-white.border-3.bg-info
-    .display-5.text-center.text-white 
-      span 
-        svg.bi.bi-graph-up-arrow(xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='currentColor' viewbox='0 0 16 16')
-          path(fill-rule='evenodd' d='M0 0h1v15h15v1H0V0Zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5Z')
-      span  Success statistics
-    .row.row-cols-1.row-cols-sm-2.row-cols-md-2.row-cols-lg-4.g-4.py-5.text-center.mx-auto.justify-content-center.font-monospace.text-white
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;")
+  .container-fluid.min-vh-100.d-flex.justify-content-center.flex-column
+    .d-flex.flex-column.justify-content-center.align-items-center
+      .mt-3
+      img.img-fluid.my-3(src='images/laptop.png')
+      p.fs-5.w-75.text-center.fst-italic We created everything you need, leave the boring work to us.
+
+    .row.row-cols-1.row-cols-sm-2.row-cols-md-2.row-cols-lg-4.g-4.text-center.mx-auto.justify-content-center.font-monospace.text-white.my-5
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;")
         h3.mb-0.fs-1 +50,000,000
           p.fs-5 Collections
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;") 
         h3.mb-0.fs-1 +4,500
           p.fs-5 Users
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;") 
         h3.mb-0.fs-1 +15,000,000
           p.fs-5 NPC Killed
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;") 
         h3.mb-0.fs-1 +50,000
           p.fs-5 Running hours
-  .container-fluid.pt-5.border-white.border-3.border-top.text-white
+  .container-fluid.pt-5.border-white.border-3.border-top.text-white.bg-info
     .display-5.text-center.text-white(id='features') Features
     .row.row-cols-1.row-cols-md-1.row-cols-lg-1
       .col.d-flex.align-items-center
