@@ -5,17 +5,20 @@ block content
         .row.mx-auto
             .col-sm-1.col-md-4
                 .card.border-light-subtle.mb-3.p-3
-                    img.object-fit-sm-contain.border.rounded-5.m-2(src='images/madz.jpg')
-                    .card-header.fw-bold Account details
+                    if (user.avatar.substring(0,2) === 'a_')
+                        img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif')
+                    else
+                        img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png')
+                    .card-header.fw-bold.text-center Account details
                     .card-body.fw-bold
                         p UserId: 
-                            span.fw-normal DKSJDKSDSA
+                            span.fw-normal=user.discordId
                         p Username: 
-                            span.fw-normal DKSJDKSDSA
+                            span.fw-normal=user.username+'#'+user.discriminator
                         p Email: 
-                            span.fw-normal DKSJDKSDSA
+                            span.fw-normal=user.email
                         p Registration date: 
-                            span.fw-normal 2023:04:12 12:34:55
+                            span.fw-normal=user.createdAt
 
             .col-sm-1.col-md-8
                 .card.border-light-subtle.mb-3.gap-3

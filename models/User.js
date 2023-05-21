@@ -14,6 +14,17 @@ const userSchema = new Schema(
       type: Array,
       required: true,
     },
+    email: {
+      type: String,
+      required: true,
+    },
+    discriminator: {
+      type: String,
+      required: true,
+    },
+    avatar: {
+      type: String,
+    },
   },
   {
     timestamps: true,

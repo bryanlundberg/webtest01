@@ -26,13 +26,30 @@ passport.use(
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
-        const user = await User.findOne({ discordId: profile.id });
-        if (user) return done(null, user);
+        console.log(profile)
+        const user = await User.findOneAndUpdate(
+          {
+            discordId: profile.id
+          }, {
+            discordId: profile.id,
+            username: profile.username,
+            guilds: profile.guilds,
+            email: profile.email,
+            discriminator: profile.discriminator,
+            avatar: profile.avatar
+          }, { 
+            new: true
+          });
 
+        if (user) return done(null, user);
+        
         const newUser = new User({
           discordId: profile.id,
           username: profile.username,
           guilds: profile.guilds,
+          email: profile.email,
+          discriminator: profile.discriminator,
+          avatar: profile.avatar
         });
 
         const savedUser = await newUser.save();

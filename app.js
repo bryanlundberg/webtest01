@@ -9,7 +9,7 @@ const logger = require('morgan');
 const session = require('express-session')
 const passport = require('passport')
 const indexRouter = require('./routes/index');
-const usersRouter = require('./routes/users');
+const apiRouter = require('./routes/api');
 const { startMongooseDB } = require('./mongodb')
 const app = express();
 
@@ -54,7 +54,7 @@ app.use((req, res, next) => {
 
 // routes
 app.use('/', indexRouter);
-app.use('/users', usersRouter);
+app.use('/api', apiRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
