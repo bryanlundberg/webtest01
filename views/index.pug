@@ -1,13 +1,26 @@
 extends layout
 
 block content
-  .container-fluid.d-flex.flex-column.justify-content-center.align-items-center.my-3
-    img.img-fluid.my-3(src='images/laptop.png')
-    p.fs-5.w-75.text-center.fst-italic We created everything you need, leave the boring work to us.
-    .d-flex.justify-content-center.gap-3.my-5
-      button.btn.btn-outline-info.btn-lg(type='button') Try for free
-      a.btn.btn-outline-secondary.btn-lg(href='#features') What's WUBOT?
-  .container-fluid.pt-5.border-white.border-3.border-top.bg-info.text-white
+  .container-fluid.min-vh-100.d-flex.justify-content-center.flex-column
+    .d-flex.flex-column.justify-content-center.align-items-center
+      .mt-3
+      img.img-fluid.my-3(src='images/laptop.png')
+      p.fs-5.w-75.text-center.fst-italic We created everything you need, leave the boring work to us.
+
+    .row.row-cols-1.row-cols-sm-2.row-cols-md-2.row-cols-lg-4.g-4.text-center.mx-auto.justify-content-center.font-monospace.text-white.my-5
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;")
+        h3.mb-0.fs-1 +50,000,000
+          p.fs-5 Collections
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;") 
+        h3.mb-0.fs-1 +4,500
+          p.fs-5 Users
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;") 
+        h3.mb-0.fs-1 +15,000,000
+          p.fs-5 NPC Killed
+      .col.d-flex.flex-column.align-items-center.g-5(style="max-width: 250px;") 
+        h3.mb-0.fs-1 +50,000
+          p.fs-5 Running hours
+  .container-fluid.pt-5.border-white.border-3.border-top.text-white.bg-info
     .display-5.text-center.text-white(id='features') Features
     .row.row-cols-1.row-cols-md-1.row-cols-lg-1
       .col.d-flex.align-items-center
@@ -24,219 +37,9 @@ block content
             h3.mb-0.fs-4.text-white Automated task
             p.fs-5.fw-light Hunting, collecting, travel maps, repair in portal and several functions all automated and you can use all functions at once if you want.
           .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 500px;") 
-            svg.bi.bi-toggles2.text-white(xmlns='http://www.w3.org/2000/svg' width="48" height="48" fill='currentColor' viewbox='0 0 16 16')
-              path(d='M9.465 10H12a2 2 0 1 1 0 4H9.465c.34-.588.535-1.271.535-2 0-.729-.195-1.412-.535-2z')
-              path(d='M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 1a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm.535-10a3.975 3.975 0 0 1-.409-1H4a1 1 0 0 1 0-2h2.126c.091-.355.23-.69.41-1H4a2 2 0 1 0 0 4h2.535z')
-              path(d='M14 4a4 4 0 1 1-8 0 4 4 0 0 1 8 0z')
+            svg.bi.bi-sliders(xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='currentColor' viewbox='0 0 16 16')
+              path(fill-rule='evenodd' d='M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3h9.05zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8h2.05zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1h9.05z')
             h3.mb-0.fs-4.text-white Customizable
             p.fs-5.fw-light You have the choice of configure everything as you like between sessions, working map, type of npc, ammo for each npc, refinery, enrichment and more.
       .col.d-flex.align-items-center.justify-content-center
         img.img-fluid(src='images/cel2.png')
-  .container-fluid.p-5.border-white.border-3.bg-black
-    .display-5.text-center.text-white Success statistics
-    .row.row-cols-1.row-cols-sm-2.row-cols-md-2.row-cols-lg-4.g-4.py-5.text-center.mx-auto.justify-content-center.font-monospace.text-white
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
-        h3.mb-0.fs-1 +50,000,000
-          p.fs-5 Collections
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
-        h3.mb-0.fs-1 +4,500
-          p.fs-5 Users
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
-        h3.mb-0.fs-1 +15,000,000
-          p.fs-5 NPC Killed
-      .col.d-flex.flex-column.align-items-center.gap-2(style="max-width: 250px;") 
-        h3.mb-0.fs-1 +50,000
-          p.fs-5 Running hours
-  .container.my-5
-    .display-5.text-center.text-white Pricing plans
-    .row.row-cols-1.row-cols-md-3.mb-3.text-center.my-5
-      .col
-        .card.mb-4.rounded-3.shadow-sm
-          .card-header.py-3
-            h4.my-0.fw-normal Free
-          .card-body
-            h1.card-title.pricing-card-title
-              | $0
-              small.text-body-secondary.fw-light /mo
-            ul.list-unstyled.mt-3.mb-4
-              li Module: BOX
-              li Max death limit: 5
-            button.w-100.btn.btn-lg.btn-outline-info(type='button') Try for free
-      .col
-        .card.mb-4.rounded-3.shadow-sm
-          .card-header.py-3
-            h4.my-0.fw-normal Deluxe
-          .card-body
-            h1.card-title.pricing-card-title
-              | $3
-              small.text-body-secondary.fw-light /mo
-            ul.list-unstyled.mt-3.mb-4
-              li Module: NPC
-              li Help center access
-            button.w-100.btn.btn-lg.btn-info(type='button') Sign In
-      .col
-        .card.mb-4.rounded-3.shadow-sm.border-info
-          .card-header.py-3.text-bg-info.border-info
-            h4.my-0.fw-normal Ultimate
-          .card-body
-            h1.card-title.pricing-card-title
-              | $5
-              small.text-body-secondary.fw-light /mo
-            ul.list-unstyled.mt-3.mb-4
-              li Unlimited full access
-              li Help center access
-            button.w-100.btn.btn-lg.btn-info(type='button') Sign In
-    div.text-info.text-center.fst-italic We offer a generous refund policy allowing you to easily initiate a refund within the first 24 hours of your purchase.
-    h2.display-6.text-center.mb-4.my-5 Compare plans
-    .table-responsive
-      table.table.text-center.table-hover
-        thead
-          tr
-            th(style='width: 34%;')
-            th(style='width: 22%;') Free
-            th(style='width: 22%;') Deluxe
-            th(style='width: 22%;') Ultimate
-        tbody
-          tr
-            th.text-start(scope='row') Module: BOX
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Module: NPC
-            td.text-info
-              div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Module: BOX + NPC
-            td.text-info
-              div -
-            td.text-info
-              div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Phone notifications
-            td.text-info
-              div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Keep distance shooting NPC
-            td.text-info
-              div -
-            td.text-info
-              div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Enrichment resources
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Custom NPC ammo
-            td.text-info
-              div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Death limit
-            td.text-info
-              div 5 per session
-            td.text-info
-              div 999 per session
-            td.text-info
-              div 999 per session
-          tr
-            th.text-start(scope='row') Custom % repair health
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Switch configurations
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Custom pause
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Fly between maps
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Multi language support
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            th.text-start(scope='row') Priority help access
-            td.text-info
-              div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')

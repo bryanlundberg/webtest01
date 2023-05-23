@@ -1,31 +1,60 @@
+require('./config')
+const { SECRET, MONGODB_URI } = require("./config");
+const MongoStore = require("connect-mongo");
 const createError = require('http-errors');
 const express = require('express');
 const path = require('path');
-const cookieParser = require('cookie-parser');
 const logger = require('morgan');
-
+const session = require('express-session')
+const passport = require('passport')
 const indexRouter = require('./routes/index');
-const usersRouter = require('./routes/users');
-
+const apiRouter = require('./routes/api');
+const paymentRoutes = require('./routes/payment')
+const { startMongooseDB } = require('./mongodb')
 const app = express();
 
-const { startMongooseDB } = require('./mongodb')
 
+
+// settings
+require("./strategies/discordStrategy");
 startMongooseDB()
-
-// view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
-
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/', indexRouter);
-app.use('/users', usersRouter);
 
+// middlewares
+app.use(
+  session({
+    secret: SECRET,
+    cookie: {
+      maxAge: 60000 * 60 * 24, // 1 day
+      // secure: true
+    },
+    saveUninitialized: false,
+    resave: false,
+    name: "gdsgfdsgfdsgf",
+    store: MongoStore.create({
+      mongoUrl: MONGODB_URI,
+    }),
+  })
+)
+app.use(passport.initialize())
+app.use(passport.session())
+
+// Global variables
+app.use((req, res, next) => {
+  app.locals.user = req.user;
+  next();
+});
+
+// routes
+app.use('/', indexRouter);
+app.use('/api', apiRouter);
+app.use('/payment', paymentRoutes);
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

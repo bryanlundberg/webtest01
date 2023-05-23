@@ -1,8 +1,5 @@
-require("dotenv").config()
+const { USER, PASSWORD, DB } = require('./config')
 const mongoose = require("mongoose");
-const USER = process.env.USER
-const PASSWORD = process.env.PASSWORD
-const DB = process.env.DB
 
 mongoose.set("strictQuery", false);
 
