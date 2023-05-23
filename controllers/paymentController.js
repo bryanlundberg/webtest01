@@ -84,7 +84,6 @@ export const createOrder = async (req, res) => {
   
       console.log(response.data);
   
-      res.redirect("/payed.html");
     } catch (error) {
       console.log(error.message);
       return res.status(500).json({ message: "Internal Server error" });
