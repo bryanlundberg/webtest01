@@ -4,6 +4,6 @@ const paymentController = require('../controllers/paymentController')
 
 router.post('/create-order', paymentController.createOrder);
 router.get('/capture-order', paymentController.captureOrder);
-router.get('/cancel-order', paymentController.cancelPayment);
+router.get('/cancel-payment', paymentController.cancelPayment);
 
 module.exports = router

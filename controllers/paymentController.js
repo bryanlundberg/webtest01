@@ -10,16 +10,16 @@ export const createOrder = async (req, res) => {
           {
             amount: {
               currency_code: "USD",
-              value: "105.70",
+              value: "3.00",
             },
           },
         ],
         application_context: {
-          brand_name: "mycompany.com",
+          brand_name: "wubot.com",
           landing_page: "NO_PREFERENCE",
           user_action: "PAY_NOW",
-          return_url: `${HOST}/capture-order`,
-          cancel_url: `${HOST}/cancel-payment`,
+          return_url: `${HOST}/payment/capture-order`,
+          cancel_url: `${HOST}/payment/cancel-payment`,
         },
       };
   
@@ -58,9 +58,8 @@ export const createOrder = async (req, res) => {
         }
       );
   
-      console.log(response.data);
-  
-      return res.json(response.data);
+      res.json(response.data);
+
     } catch (error) {
       console.log(error.message);
       return res.status(500).json("Something goes wrong");
@@ -76,13 +75,15 @@ export const createOrder = async (req, res) => {
         {},
         {
           auth: {
-            username: PAYPAL_API_CLIENT,
-            password: PAYPAL_API_SECRET,
+            username: PAYPAL_CLIENT_ID,
+            password: PAYPAL_SECRET_KEY,
           },
         }
       );
+
+      
   
-      console.log(response.data);
+      res.redirect("/dashboard");
   
     } catch (error) {
       console.log(error.message);
@@ -91,5 +92,5 @@ export const createOrder = async (req, res) => {
   };
   
   export const cancelPayment = (req, res) => {
-    res.redirect("/");
+    res.redirect("/pricing");
   };
