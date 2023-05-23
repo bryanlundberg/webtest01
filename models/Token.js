@@ -8,11 +8,9 @@ const tokenSchema = new Schema(
     },
     startDate: {
       type: Date,
-      required: true,
     },
     endDate: {
         type: Date,
-        required: true,
     },
     token: {
         type: String,

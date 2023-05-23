@@ -1,6 +1,7 @@
 import axios from 'axios'
-
+const Token = require("../models/Token");
 const { PAYPAL_API, PAYPAL_CLIENT_ID, PAYPAL_SECRET_KEY, HOST } = require('../config')
+const randomstring = require("randomstring")
 
 export const createOrder = async (req, res) => {
     try {
@@ -81,8 +82,15 @@ export const createOrder = async (req, res) => {
         }
       );
 
-      
-  
+
+      const tokenLicense = await randomstring.generate(50);
+      await Token.create({
+        owner: req.user._id,
+        token: tokenLicense,
+        quality: 'Deluxe',
+        status: 'Online'
+      })
+
       res.redirect("/dashboard");
   
     } catch (error) {
