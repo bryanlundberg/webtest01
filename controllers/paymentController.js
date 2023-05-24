@@ -83,7 +83,7 @@ export const createOrder = async (req, res) => {
       );
 
 
-      const tokenLicense = await randomstring.generate(50);
+      const tokenLicense = await randomstring.generate(100);
       await Token.create({
         owner: req.user._id,
         token: tokenLicense,

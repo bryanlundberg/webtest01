@@ -12,11 +12,9 @@ const userSchema = new Schema(
     },
     guilds: {
       type: Array,
-      required: true,
     },
     email: {
       type: String,
-      required: true,
     },
     discriminator: {
       type: String,
