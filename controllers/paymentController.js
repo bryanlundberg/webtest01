@@ -1,6 +1,7 @@
 import axios from 'axios'
-
+const Token = require("../models/Token");
 const { PAYPAL_API, PAYPAL_CLIENT_ID, PAYPAL_SECRET_KEY, HOST } = require('../config')
+const randomstring = require("randomstring")
 
 export const createOrder = async (req, res) => {
     try {
@@ -10,7 +11,7 @@ export const createOrder = async (req, res) => {
           {
             amount: {
               currency_code: "USD",
-              value: "3.00",
+              value: "5.00",
             },
           },
         ],
@@ -81,8 +82,19 @@ export const createOrder = async (req, res) => {
         }
       );
 
-      
-  
+      const startTime = Date.now()
+      const endTime = startTime + (30*24*60*60*1000)
+
+      const tokenLicense = await randomstring.generate(100);
+      await Token.create({
+        owner: req.user._id,
+        token: tokenLicense,
+        quality: 'WUBOT Plus',
+        status: 'Online',
+        startDate: startTime,
+        endDate: endTime,
+      })
+
       res.redirect("/dashboard");
   
     } catch (error) {

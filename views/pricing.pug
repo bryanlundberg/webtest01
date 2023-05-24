@@ -3,7 +3,7 @@ extends layout
 block content 
   .container.p-5
     .display-5.text-center.text-white Pricing plans
-    .row.row-cols-1.row-cols-md-3.mb-3.text-center.my-5
+    .row.row-cols-1.row-cols-md-3.mb-3.text-center.my-5.justify-content-center
       .col
         .card.mb-4.rounded-3.shadow-sm
           .card-header.py-3
@@ -14,56 +14,43 @@ block content
               small.text-body-secondary.fw-light /mo
             ul.list-unstyled.mt-3.mb-4
               li Module: BOX
+              li Basic general settings
               li Max death limit: 5
             a.w-100.btn.btn-lg.btn-outline-info(type='button' href='./status') Try for free
       .col
-        .card.mb-4.rounded-3.shadow-sm
-          .card-header.py-3
-            h4.my-0.fw-normal Deluxe
-          .card-body
-            h1.card-title.pricing-card-title
-              | $3
-              small.text-body-secondary.fw-light /mo
-            ul.list-unstyled.mt-3.mb-4
-              li Module: NPC
-              li Help center access
-            button.w-100.btn.btn-lg.btn-info(type='button' id='checkout') Buy
-      .col
         .card.mb-4.rounded-3.shadow-sm.border-info
           .card-header.py-3.text-bg-info.border-info
-            h4.my-0.fw-normal Ultimate
+            h4.my-0.fw-normal WUBOT Plus
           .card-body
             h1.card-title.pricing-card-title
               | $5
               small.text-body-secondary.fw-light /mo
             ul.list-unstyled.mt-3.mb-4
-              li Unlimited full access
+              li Module: NPC
+              li Max death limit: 999
+              li Phone notifications (Discord)
+              li Discord sponsor role
               li Help center access
-            a.w-100.btn.btn-lg.btn-info(type='button' href='#') Buy
-    div.text-info.text-center.fst-italic We offer a generous refund policy allowing you to easily initiate a refund within the first 24 hours of your purchase.
+            button.w-100.btn.btn-lg.btn-info(type='button' id='checkout') Buy
+    div.text-center.fst-italic With our Instant delivery System you won’t have to wait in order to receive your token. 
+    div.text-info.text-center.fst-italic After your purchase you will receive your order straight to your account from our payment processor.
     h2.display-6.text-center.mb-4.my-5 Compare plans
     .table-responsive
       table.table.text-center.table-hover
         thead
           tr
             th(style='width: 34%;')
-            th(style='width: 22%;') Free
-            th(style='width: 22%;') Deluxe
-            th(style='width: 22%;') Ultimate
+            th(style='width: 33%;') Free
+            th(style='width: 33%;') Ultimate
         tbody
-          tr
+          tr.table-dark
             th.text-start(scope='row') General
-            td.text-info
-
             td.text-info
 
             td.text-info
 
           tr
             td.text-start(scope='row') Custom working map [X-1,2,3,JV,5,6,7]
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -78,16 +65,10 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Module: NPC
             td.text-info
               div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -96,15 +77,10 @@ block content
             td.text-info
               div -
             td.text-info
-              div -
-            td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom change configuration [Attack, Repair,Run, Roam]
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -119,14 +95,8 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom wait in base after revive
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -139,13 +109,8 @@ block content
               div 5 per session
             td.text-info
               div 999 per session
-            td.text-info
-              div 999 per session
           tr
             td.text-start(scope='row') Run from enemies
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -159,13 +124,8 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
+          tr.table-dark
             th.text-start(scope='row') NPC
-            td.text-info
-
             td.text-info
 
             td.text-info
@@ -176,16 +136,10 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom NPC ammo
             td.text-info
               div -
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -194,23 +148,16 @@ block content
             td.text-info
               div -
             td.text-info
-              div -
-            td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
+          tr.table-dark
             th.text-start(scope='row') Collection
-            td.text-info
-
             td.text-info
 
             td.text-info
 
           tr
             td.text-start(scope='row') Custom choose box
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -225,9 +172,6 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Enrichment (Lacers, Rockets, Shields, Engines)
             td.text-info
@@ -236,14 +180,9 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
 
-          tr
+          tr.table-dark
             th.text-start(scope='row') Webhook
-            td.text-info
-
             td.text-info
 
             td.text-info
@@ -254,22 +193,14 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
 
-          tr
+          tr.table-dark
             th.text-start(scope='row') Extras
-            td.text-info
-
             td.text-info
 
             td.text-info
           tr
             td.text-start(scope='row') Multi language support
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
@@ -283,13 +214,8 @@ block content
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-            td.text-info
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Discord special role
-            td.text-info
-              div -
             td.text-info
               div -
             td.text-info
