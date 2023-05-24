@@ -22,7 +22,4 @@
 
 .profile-border-img {
   border-radius: 50%;
-  object-fit: cover;
-  width: 200px; /* Ajusta el tamaño según tus necesidades */
-  height: 200px; /* Ajusta el tamaño según tus necesidades */
 }

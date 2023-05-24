@@ -3,7 +3,7 @@ extends layout
 block content
     .container.text-white
         .row.mx-auto
-            .col-sm-1.col-md-4
+            .col-sm-12.col-md-4
                 .card.border-light-subtle.mb-3.p-3
                     if (user.avatar.substring(0,2) === 'a_')
                         img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif')
@@ -19,8 +19,7 @@ block content
                             span.fw-normal=user.email
                         p Registration date: 
                             span.fw-normal=user.createdAt
-
-            .col-sm-1.col-md-8
+            .col-sm-12.col-md-8
                 .card.border-light-subtle.mb-3.gap-3
                     .card-header.fw-bold Token status
                     .card-body
