@@ -2,7 +2,6 @@ extends layout
 
 block content 
   .container.p-5
-    
     .row.row-cols-1.row-cols-md-3.mb-3.text-center.my-5.justify-content-center
       .col
         .card.mb-4.rounded-3.shadow-sm.border-info
@@ -19,9 +18,8 @@ block content
               span
                 svg.bi.bi-paypal(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
                   path(d='M14.06 3.713c.12-1.071-.093-1.832-.702-2.526C12.628.356 11.312 0 9.626 0H4.734a.7.7 0 0 0-.691.59L2.005 13.509a.42.42 0 0 0 .415.486h2.756l-.202 1.28a.628.628 0 0 0 .62.726H8.14c.429 0 .793-.31.862-.731l.025-.13.48-3.043.03-.164.001-.007a.351.351 0 0 1 .348-.297h.38c1.266 0 2.425-.256 3.345-.91.379-.27.712-.603.993-1.005a4.942 4.942 0 0 0 .88-2.195c.242-1.246.13-2.356-.57-3.154a2.687 2.687 0 0 0-.76-.59l-.094-.061ZM6.543 8.82a.695.695 0 0 1 .321-.079H8.3c2.82 0 5.027-1.144 5.672-4.456l.003-.016c.217.124.4.27.548.438.546.623.679 1.535.45 2.71-.272 1.397-.866 2.307-1.663 2.874-.802.57-1.842.815-3.043.815h-.38a.873.873 0 0 0-.863.734l-.03.164-.48 3.043-.024.13-.001.004a.352.352 0 0 1-.348.296H5.595a.106.106 0 0 1-.105-.123l.208-1.32.845-5.214Z')
-              span   Buy with paypal
-              
-    div.text-center.fst-italic With our Instant delivery System you won’t have to wait in order to receive your token. 
+              span   Pay with paypal     
+    div.text-center.fst-italic With our Instant delivery System you won't have to wait in order to receive your token. 
     div.text-info.text-center.fst-italic After your purchase you will receive your order straight to your account.
     h2.display-6.text-center.mb-4.my-5 Features included
     .table-responsive
@@ -33,140 +31,112 @@ block content
         tbody
           tr.table-dark
             th.text-start(scope='row') General
-
             td.text-info
-
           tr
             td.text-start(scope='row') Custom working map [X-1,2,3,JV,5,6,7]
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Module: BOX
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Module: NPC
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Module: BOX + NPC
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom change configuration [Attack, Repair,Run, Roam]
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom wait in portal after repair
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom wait in base after revive
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom death limit
-
             td.text-info
               div 999 per session
           tr
             td.text-start(scope='row') Run from enemies
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Border mode
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr.table-dark
             th.text-start(scope='row') NPC
-
             td.text-info
           tr
             td.text-start(scope='row') Custom NPC to kill
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Custom NPC ammo
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Keep distance shooting NPC
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr.table-dark
             th.text-start(scope='row') Collection
-
             td.text-info
 
           tr
             td.text-start(scope='row') Custom choose box
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Automatic refinery when cargo is full
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Enrichment (Lacers, Rockets, Shields, Engines)
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-
           tr.table-dark
             th.text-start(scope='row') Webhook
-
             td.text-info
           tr
             td.text-start(scope='row') Phone notifications (Discord)
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-
           tr.table-dark
             th.text-start(scope='row') Extras
-
             td.text-info
           tr
             td.text-start(scope='row') Multi language support
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
           tr
             td.text-start(scope='row') Priority help access
-
             td.text-info
               svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
                 path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-
   script(src='javascripts/payment.js')
