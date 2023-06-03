@@ -1,8 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const tokenController = require('../controllers/tokenController')
 
-router.get('/', function(req, res, next) {
-  res.send('respond with a resource');
-});
+router.post('/:tokenString', tokenController.verifyToken)
 
 module.exports = router;
