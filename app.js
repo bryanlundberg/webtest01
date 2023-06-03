@@ -10,6 +10,7 @@ const passport = require('passport')
 const indexRouter = require('./routes/index');
 const apiRouter = require('./routes/api');
 const paymentRoutes = require('./routes/payment')
+const authRoutes = require('./routes/auth')
 const { startMongooseDB } = require('./mongodb')
 const app = express();
 
@@ -55,6 +56,7 @@ app.use((req, res, next) => {
 app.use('/', indexRouter);
 app.use('/api', apiRouter);
 app.use('/payment', paymentRoutes);
+app.use('/auth', authRoutes)
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

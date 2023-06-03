@@ -3,7 +3,7 @@ extends layout
 block content
     .container.text-white
         .row.mx-auto
-            .col-sm-12.col-md-4
+            .col-sm-12.col-md-12.col-lg-4
                 .card.border-light-subtle.mb-3.p-3
                     if (user.avatar.substring(0,2) === 'a_')
                         img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif')
@@ -19,28 +19,32 @@ block content
                             span.fw-normal=user.email
                         p Registration date: 
                             span.fw-normal=user.createdAt
-            .col-sm-12.col-md-8
+            .col-sm-12.col-md-12.col-lg-8
                 .card.border-light-subtle.mb-3.gap-3
                     .card-header.fw-bold Token status
                     .card-body
                         if tokens.length === 0
-                            p Empty tokens
-                        each value in tokens
+                            p Empty tokens, you can visit the
+                                span 
+                                    a(class="link-offset-2 link-underline link-underline-opacity-0" href="/pricing") pricing 
+                                span  section.
+                        each value, index in tokens
                             if (value.status === true)
                                 .card.border-success.mb-3.text-center.bg-success-subtle
-                                    .card-header.fw-bold Tier: #{value.quality} - #{value.timeLeft}
+                                    .card-header.fw-bold.text-start #{value.quality} - #{value.timeLeft}
                                     .card-body.d-flex
-                                        input.form-control(type='text' value=value.token aria-label='Disabled input example' disabled='' readonly='')
-                                        a.btn.d-flex.align-items-center.justify-content-center.gap-2(role="button") 
+                                        input.form-control(type='text' id='i_'+index value=value.token aria-label='Disabled input example' disabled='' readonly='')
+                                        a.btn.d-flex.align-items-center.justify-content-center.gap-2(role="button" id='b_'+index) 
                                             svg.bi.bi-clipboard2(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
                                                 path(d='M3.5 2a.5.5 0 0 0-.5.5v12a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-12a.5.5 0 0 0-.5-.5H12a.5.5 0 0 1 0-1h.5A1.5 1.5 0 0 1 14 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-12A1.5 1.5 0 0 1 3.5 1H4a.5.5 0 0 1 0 1h-.5Z')
                                                 path(d='M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5Z')
                             else
                                 .card.border-danger.mb-3.text-center.bg-danger-subtle
-                                    .card-header.fw-bold Tier: #{value.quality} - 28 days
+                                    .card-header.fw-bold.text-start #{value.quality} - Expired
                                     .card-body.d-flex
-                                        input.form-control(type='text' value=value.token aria-label='Disabled input example' disabled='' readonly='')
-                                        a.btn.d-flex.align-items-center.justify-content-center.gap-2(role="button") 
+                                        input.form-control(type='text' id='i_'+index value=value.token aria-label='Disabled input example' disabled='' readonly='')
+                                        a.btn.d-flex.align-items-center.justify-content-center.gap-2(role="button" id='b_'+index) 
                                             svg.bi.bi-clipboard2(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
                                                 path(d='M3.5 2a.5.5 0 0 0-.5.5v12a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-12a.5.5 0 0 0-.5-.5H12a.5.5 0 0 1 0-1h.5A1.5 1.5 0 0 1 14 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-12A1.5 1.5 0 0 1 3.5 1H4a.5.5 0 0 1 0 1h-.5Z')
                                                 path(d='M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5Z')
+    script(src="./javascripts/dashboard.js")
