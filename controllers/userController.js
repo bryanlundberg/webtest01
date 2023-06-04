@@ -32,3 +32,11 @@ export const dashboard = async (req, res, next) => {
   export const version = (req, res, next) => {
     res.render('version', { title: 'WUBOT' });
   }
+
+  export const privacyPolicy = (req, res, next) => {
+    res.render('privacy-policy', { title: 'WUBOT' });
+  }
+
+  export const tos = (req, res, next) => {
+    res.render('tos', { title: 'WUBOT' });
+  }
