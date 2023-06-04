@@ -7,6 +7,6 @@ router.get('/', userController.home);
 router.get('/logout', userController.logout)
 router.get('/dashboard', isAuthorized, userController.dashboard);
 router.get('/pricing', userController.pricing);
-router.get('/status', userController.status);
+router.get('/version', userController.version);
 
 module.exports = router;

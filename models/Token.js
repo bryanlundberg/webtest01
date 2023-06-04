@@ -40,6 +40,14 @@ tokenSchema.virtual("timeLeft").get(function () {
   
 });
 
+tokenSchema.virtual("startTime").get(function () {
+  return convertDate(this.startDate)
+});
+
+tokenSchema.virtual("endTime").get(function () {
+  return convertDate(this.endDate)
+});
+
 function convertMS(ms) {
 
   const sec = Math.floor(ms / 1000);
@@ -53,6 +61,19 @@ function convertMS(ms) {
 
   return `${day}d ${rHr}h ${rMin}min`
 
+}
+
+function convertDate(ms) {
+  let date = new Date(ms);
+  let day = date.getDate();
+  let month = date.getMonth() + 1;
+  let year = date.getFullYear() % 100;
+
+  day = (day < 10) ? '0' + day : day;
+  month = (month < 10) ? '0' + month : month;
+  year = (year < 10) ? '0' + year : year;
+
+  return day + '/' + month + '/' + year;
 }
 
 module.exports = model("Token", tokenSchema);

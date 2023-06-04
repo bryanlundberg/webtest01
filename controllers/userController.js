@@ -29,6 +29,6 @@ export const dashboard = async (req, res, next) => {
     res.render('pricing', { title: 'WUBOT' });
   }
 
-  export const status = (req, res, next) => {
-    res.render('status', { title: 'WUBOT' });
+  export const version = (req, res, next) => {
+    res.render('version', { title: 'WUBOT' });
   }

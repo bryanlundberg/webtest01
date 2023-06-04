@@ -31,7 +31,7 @@ block content
                         each value, index in tokens
                             if (value.status === true)
                                 .card.border-success.mb-3.text-center.bg-success-subtle
-                                    .card-header.fw-bold.text-start #{value.quality} - #{value.timeLeft}
+                                    .card-header.text-start #{value.quality} - #{value.timeLeft} [#{value.startTime} - #{value.endTime}]
                                     .card-body.d-flex
                                         input.form-control(type='text' id='i_'+index value=value.token aria-label='Disabled input example' disabled='' readonly='')
                                         a.btn.d-flex.align-items-center.justify-content-center.gap-2(role="button" id='b_'+index) 
@@ -40,7 +40,7 @@ block content
                                                 path(d='M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5Z')
                             else
                                 .card.border-danger.mb-3.text-center.bg-danger-subtle
-                                    .card-header.fw-bold.text-start #{value.quality} - Expired
+                                    .card-header.text-start #{value.quality} - Expired [#{value.startTime} - #{value.endTime}]
                                     .card-body.d-flex
                                         input.form-control(type='text' id='i_'+index value=value.token aria-label='Disabled input example' disabled='' readonly='')
                                         a.btn.d-flex.align-items-center.justify-content-center.gap-2(role="button" id='b_'+index) 

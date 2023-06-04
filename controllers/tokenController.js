@@ -5,8 +5,9 @@ export const verifyToken = async (req, res) => {
     const { tokenString } = req.params
     const tokenStatus = await Token.findOne({token: tokenString})
     if (!tokenStatus) throw new Error('Not valid tokenString')
-    res.json({status: tokenStatus.status})
+    console.log(tokenStatus.status)
+    res.json({ token: tokenStatus.status })
   } catch (error) {
-    res.json({status: false})
+    res.status(404).json({ token: false });
   }
 };
