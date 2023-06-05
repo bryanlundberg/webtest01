@@ -10,5 +10,6 @@ router.get('/pricing', userController.pricing);
 router.get('/version', userController.version);
 router.get('/privacy-policy', userController.privacyPolicy);
 router.get('/tos', userController.tos);
+router.get('/faq', userController.faq);
 
 module.exports = router;
