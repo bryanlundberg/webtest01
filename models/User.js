@@ -1,32 +1,32 @@
-const { Schema, model } = require("mongoose");
+const { Schema, model } = require('mongoose')
 
 const userSchema = new Schema(
   {
     discordId: {
       type: String,
-      required: true,
+      required: true
     },
     username: {
       type: String,
-      required: true,
+      required: true
     },
     guilds: {
-      type: Array,
+      type: Array
     },
     email: {
-      type: String,
+      type: String
     },
     discriminator: {
       type: String,
-      required: true,
+      required: true
     },
     avatar: {
-      type: String,
-    },
+      type: String
+    }
   },
   {
-    timestamps: true,
+    timestamps: true
   }
-);
+)
 
-module.exports = model("User", userSchema);
+module.exports = model('User', userSchema)

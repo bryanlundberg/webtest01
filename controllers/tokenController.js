@@ -1,6 +1,6 @@
-const Token = require("../models/Token")
+const Token = require('../models/Token')
 
-export const verifyToken = async (req, res) => {
+exports.verifyToken = async (req, res) => {
   try {
     const { tokenString, hwid } = req.params
     const tokenStatus = await Token.findOne({ token: tokenString })
@@ -17,14 +17,14 @@ export const verifyToken = async (req, res) => {
   }
 }
 
-export const changeTokenInUse = async (req, res) => {
+exports.changeTokenInUse = async (req, res) => {
   try {
     const { tokenString } = req.params
-    const tokenStatus = await Token.findOneAndUpdate({ token: tokenString },{hwid: ''})
+    const tokenStatus = await Token.findOneAndUpdate({ token: tokenString }, { hwid: '' })
     if (!tokenStatus) throw new Error('Not valid tokenString')
     console.log(tokenStatus)
     res.redirect('/dashboard')
   } catch (error) {
     res.status(404).json({ correct: false })
   }
-};
+}

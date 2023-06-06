@@ -6,10 +6,7 @@ const buttons = document.querySelectorAll('.btn.d-flex.align-items-center.justif
 const inputs = document.querySelectorAll('input.form-control')
 
 for (let x = 0; x < buttons.length; x++) {
-    buttons[x].addEventListener('click', (e) => {
-        navigator.clipboard.writeText(inputs[x].value)
-    })
+  buttons[x].addEventListener('click', (e) => {
+    navigator.clipboard.writeText(inputs[x].value)
+  })
 }
-
-
-  
