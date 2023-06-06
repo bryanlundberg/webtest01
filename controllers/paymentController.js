@@ -92,7 +92,7 @@ export const createOrder = async (req, res) => {
         quality: 'WUBOT Plus',
         status: 'Online',
         startDate: startTime,
-        endDate: endTime,
+        endDate: endTime
       })
 
       res.redirect("/dashboard");
