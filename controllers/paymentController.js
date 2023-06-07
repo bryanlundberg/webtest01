@@ -1,5 +1,6 @@
 const fetch = require('node-fetch')
 const Token = require('../models/Token')
+const User = require('../models/User')
 const { PAYPAL_API, PAYPAL_CLIENT_ID, PAYPAL_SECRET_KEY, HOST } = require('../config')
 const randomstring = require('randomstring')
 
@@ -77,7 +78,6 @@ exports.captureOrder = async (req, res) => {
       owner: req.user._id,
       token: tokenLicense,
       quality: 'WUBOT Plus',
-      status: 'Online',
       startDate: startTime,
       endDate: endTime
     })
@@ -90,4 +90,26 @@ exports.captureOrder = async (req, res) => {
 
 exports.cancelPayment = (req, res) => {
   res.redirect('/pricing')
+}
+
+exports.customToken = async (req, res) => {
+  try {
+    const { discordUserId, durationToken } = req.params
+    const findUser = await User.findOne({ discordId: discordUserId })
+    if (!findUser) throw new Error(`Can't find a user with this id ${discordUserId}`)
+    if (req.user.discordId !== '369257760593936402') throw new Error('Only available for admins')
+    const durationMS = parseInt(durationToken)
+    const tokenLicense = await randomstring.generate(100)
+    if (durationMS === 43200000 || durationMS === 86400000 || durationMS === 604800000 || durationMS === 1296000000 || durationMS === 2592000000) {
+      const newToken = await Token.create({
+        owner: findUser._id,
+        token: tokenLicense,
+        quality: 'WUBOT Reward',
+        startDate: Date.now(),
+        endDate: Date.now() + durationMS
+      })
+    }
+  } catch (err) {
+    console.log(err)
+  }
 }
