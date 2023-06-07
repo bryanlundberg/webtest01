@@ -70,3 +70,20 @@
 .fs-special {
   font-size: 3.5rem;
 }
+
+@keyframes zoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.99);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Aplica la animación al elemento que deseas zoom */
+.zoom-effect {
+  animation: zoom 10s infinite;
+}

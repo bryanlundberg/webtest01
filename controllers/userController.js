@@ -38,6 +38,19 @@ exports.privacyPolicy = (req, res, next) => {
 exports.tos = (req, res, next) => {
   res.render('tos', { title: 'TOS' })
 }
+
 exports.faq = (req, res, next) => {
   res.render('faq', { title: 'FAQ' })
+}
+
+exports.refreshToken = async (req, res, next) => {
+  try {
+    const { tokenString } = req.params
+    const token = await Token.findOneAndUpdate({ token: tokenString }, { hwid: '' })
+    if (!token) throw new Error('Token not found')
+    return res.status(200).json({ completed: true })
+  } catch (err) {
+    console.log(err)
+    return res.status(404).json({ completed: false })
+  }
 }

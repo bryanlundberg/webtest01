@@ -2,11 +2,34 @@
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
 const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
 
-const buttons = document.querySelectorAll('.btn.d-flex.align-items-center.justify-content-center.gap-2')
-const inputs = document.querySelectorAll('input.form-control')
+const buttonsCopy = document.querySelectorAll('.button-copy')
+const buttonsRefresh = document.querySelectorAll('.button-refresh')
+const inputs = document.querySelectorAll('.input-string-token')
 
-for (let x = 0; x < buttons.length; x++) {
-  buttons[x].addEventListener('click', (e) => {
+for (let x = 0; x < buttonsCopy.length; x++) {
+  buttonsCopy[x].addEventListener('click', (e) => {
     navigator.clipboard.writeText(inputs[x].value)
+    const tooltip = bootstrap.Tooltip.getInstance(`#b_${x}`)
+    tooltip.setContent({ '.tooltip-inner': 'Copied' })
+    setTimeout(() => {
+      tooltip.setContent({ '.tooltip-inner': 'Copy to clipboard' })
+    }, 800)
+  })
+}
+
+for (let j = 0; j < buttonsRefresh.length; j++) {
+  buttonsRefresh[j].addEventListener('click', async (e) => {
+    const tooltip = bootstrap.Tooltip.getInstance(`#r_${j}`)
+    tooltip.setContent({ '.tooltip-inner': 'Refreshing...' })
+    const url = window.location.href
+    const request = await fetch(`${url}/refresh/${inputs[j].value}`, { method: 'POST' })
+    if (!request.ok) tooltip.setContent({ '.tooltip-inner': 'Something fail, try again' })
+    const response = await request.json()
+    console.log(response)
+    if (response.completed) tooltip.setContent({ '.tooltip-inner': 'Completed!' })
+    setTimeout(() => {
+      tooltip.setContent({ '.tooltip-inner': 'Refresh' })
+    }, 1500)
+    console.log(request)
   })
 }
