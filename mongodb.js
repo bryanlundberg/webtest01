@@ -1,17 +1,16 @@
 const { USER, PASSWORD, DB } = require('./config')
-const mongoose = require("mongoose");
+const mongoose = require('mongoose')
 
-mongoose.set("strictQuery", false);
+mongoose.set('strictQuery', false)
 
-async function startMongooseDB() {
-    try {
-        const a = await mongoose.connect(
+async function startMongooseDB () {
+  try {
+    const a = await mongoose.connect(
             `mongodb+srv://${USER}:${PASSWORD}@cluster0.y0eyldh.mongodb.net/${DB}?retryWrites=true&w=majority`
-          );
-    } catch (error) {
-        console.log(error)
-    }
-
+    )
+  } catch (error) {
+    console.log(error)
+  }
 }
 
-module.exports = { startMongooseDB };
+module.exports = { startMongooseDB }

@@ -1,8 +1,9 @@
-const checkout = document.getElementById("checkout");
-checkout.addEventListener("click", async () => {
-  const response = await fetch("/payment/create-order", {
-    method: "POST",
-  });
-  const data = await response.json();
+const checkout = document.getElementById('checkout')
+checkout.addEventListener('click', async () => {
+  const response = await fetch('/payment/create-order', {
+    method: 'POST'
+  })
+
+  const data = await response.json()
   window.location.href = data.links[1].href
-});
+})
