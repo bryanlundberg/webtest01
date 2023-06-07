@@ -20,7 +20,6 @@ async function generateToken () {
   return data.access_token
 }
 
-
 exports.createOrder = async (req, res) => {
   try {
     const order = {

@@ -4,7 +4,7 @@ block content
     .container.text-white.mb-5
         .row.mx-auto
             .col-sm-12.col-md-12.col-lg-4
-                .card.border-light-subtle.mb-3.p-3
+                .card.mb-3.p-3.bg-body-tertiary
                     if (user.avatar.substring(0,2) === 'a_')
                         img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif')
                     else
@@ -20,7 +20,7 @@ block content
                         p Registration date: 
                             span.fw-normal=user.createdAt
             .col-sm-12.col-md-12.col-lg-8
-                .card.border-light-subtle.mb-3.gap-3
+                .card.mb-3.gap-3.bg-body-tertiary
                     .card-header.fw-bold Token status
                     .card-body
                         if tokens.length === 0

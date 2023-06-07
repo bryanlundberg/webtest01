@@ -1,9 +1,6 @@
 
 .bg-image {
-  background-image: url('../images/space.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background-image: url('../images/blob-scene-haikei.svg');
 }
 
 .lightning {
@@ -22,4 +19,54 @@
 
 .profile-border-img {
   border-radius: 50%;
+}
+
+.drop-shadow {
+  transition: filter 0.5s ease;
+  animation: colorChange 5s infinite;
+}
+
+/*
+.drop-shadow:hover {
+  filter: drop-shadow(0 0 2rem rgba(72, 72, 72, 0.725));
+}
+*/
+@keyframes colorChange {
+  0% {
+    filter: drop-shadow(0 0 1.5rem rgb(33, 37, 41));
+  }
+  50% {
+    filter: drop-shadow(0 0 3.5rem rgb(33, 35, 39));
+  }
+  100% {
+    filter: drop-shadow(0 0 1.5rem rgb(33, 37, 41));
+  }
+}
+
+/* opacity and margin */
+.hide-for-fade-in {
+  opacity: 0%;
+  margin-top: 50px;
+  -webkit-transition: opacity 0.5s, margin 0.5s;
+  -o-transition: opacity 0.5s, margin 0.5s;
+  transition: opacity 0.5s, margin 0.5s;
+}
+
+/* opacity and margin */
+.fade-in {
+  opacity: 100%;
+  margin-top: 0;
+}
+
+.titleLanding {
+  font-family: 'Gruppo', sans-serif;
+  font-size: 5rem;
+  letter-spacing: 8px;
+}
+.bodyLanding {
+  font-family: 'Gruppo', sans-serif;
+}
+
+.fs-special {
+  font-size: 3.5rem;
 }
