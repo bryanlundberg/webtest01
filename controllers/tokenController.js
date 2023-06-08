@@ -1,4 +1,6 @@
 const Token = require('../models/Token')
+const fetch = require('node-fetch')
+const urlRaw = 'https://waruniversebot.com/package.json'
 
 exports.verifyToken = async (req, res) => {
   try {
@@ -24,6 +26,18 @@ exports.changeTokenInUse = async (req, res) => {
     if (!tokenStatus) throw new Error('Not valid tokenString')
     console.log(tokenStatus)
     res.redirect('/dashboard')
+  } catch (error) {
+    res.status(404).json({ correct: false })
+  }
+}
+
+exports.verifyVersion = async (req, res) => {
+  try {
+    const { version } = req.params
+    const requestCurrentVersion = await fetch(urlRaw, { method: 'POST' })
+    const currentVersion = await requestCurrentVersion.json()
+    if (!currentVersion.versions.includes(version)) throw new Error('Version is not correct')
+    res.status(200).json({ correct: true })
   } catch (error) {
     res.status(404).json({ correct: false })
   }

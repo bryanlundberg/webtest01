@@ -1,20 +1,27 @@
 const fetch = require('node-fetch')
 const Token = require('../models/Token')
 const User = require('../models/User')
-const { PAYPAL_API, PAYPAL_CLIENT_ID, PAYPAL_SECRET_KEY, HOST } = require('../config')
+const { PAYPAL_API_TOKEN, PAYPAL_HOST_CAPTURE, PAYPAL_HOST_CANCEL, PAYPAL_TOKEN_AUTH, PAYPAL_API_CHECKOUT, ADMIN_ID } = require('../config')
 const randomstring = require('randomstring')
+const duration = { // ms
+  d1h: 43200000,
+  d1d: 86400000,
+  d7d: 604800000,
+  d15d: 1296000000,
+  d30d: 2592000000
+}
 
 async function generateToken () {
   // format the body
   const params = new URLSearchParams()
   params.append('grant_type', 'client_credentials')
   // Generate an access token
-  const reqToken = await fetch(`${PAYPAL_API}/v1/oauth2/token`, {
+  const reqToken = await fetch(PAYPAL_API_TOKEN, {
     method: 'POST',
     body: params,
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
-      Authorization: `Basic ${Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_SECRET_KEY}`).toString('base64')}`
+      Authorization: PAYPAL_TOKEN_AUTH
     }
   })
   const data = await reqToken.json()
@@ -34,16 +41,16 @@ exports.createOrder = async (req, res) => {
         }
       ],
       application_context: {
-        brand_name: 'wubot.com',
+        brand_name: 'waruniversebot.com',
         landing_page: 'NO_PREFERENCE',
         user_action: 'PAY_NOW',
-        return_url: `${HOST}/payment/capture-order`,
-        cancel_url: `${HOST}/payment/cancel-payment`
+        return_url: PAYPAL_HOST_CAPTURE,
+        cancel_url: PAYPAL_HOST_CANCEL
       }
     }
     const accessToken = await generateToken()
     // make a request
-    const response = await fetch(`${PAYPAL_API}/v2/checkout/orders`, {
+    const response = await fetch(PAYPAL_API_CHECKOUT, {
       method: 'POST',
       body: JSON.stringify(order),
       headers: {
@@ -64,7 +71,7 @@ exports.captureOrder = async (req, res) => {
     const { token } = req.query
     const accessToken = await generateToken()
     // make a request
-    await fetch(`${PAYPAL_API}/v2/checkout/orders/${token}/capture`, {
+    await fetch(`${PAYPAL_API_CHECKOUT}/orders/${token}/capture`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -97,11 +104,11 @@ exports.customToken = async (req, res) => {
     const { discordUserId, durationToken } = req.params
     const findUser = await User.findOne({ discordId: discordUserId })
     if (!findUser) throw new Error(`Can't find a user with this id ${discordUserId}`)
-    if (req.user.discordId !== '369257760593936402') throw new Error('Only available for admins')
+    if (req.user.discordId !== ADMIN_ID) throw new Error('Only available for admins')
     const durationMS = parseInt(durationToken)
     const tokenLicense = await randomstring.generate(100)
-    if (durationMS === 43200000 || durationMS === 86400000 || durationMS === 604800000 || durationMS === 1296000000 || durationMS === 2592000000) {
-      const newToken = await Token.create({
+    if (durationMS === duration.d1h || durationMS === duration.d1d || durationMS === duration.d7d || durationMS === duration.d15d || durationMS === duration.d30d) {
+      await Token.create({
         owner: findUser._id,
         token: tokenLicense,
         quality: 'WUBOT Reward',
