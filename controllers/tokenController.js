@@ -8,7 +8,9 @@ exports.verifyToken = async (req, res) => {
     const tokenStatus = await Token.findOne({ token: tokenString })
     if (!tokenStatus) throw new Error('Not valid tokenString')
     if (tokenStatus.hwid === '') tokenStatus.hwid = hwid
-    if (tokenStatus.hwid !== hwid) {
+    const date = Date.now()
+    const validity = tokenStatus.endDate
+    if (tokenStatus.hwid !== hwid || date >= validity) {
       return res.json({ correct: false })
     }
     await tokenStatus.save()
