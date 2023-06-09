@@ -19,6 +19,25 @@ block content
                             span.fw-normal=user.email
                         p Registration date: 
                             span.fw-normal=user.createdAt
+                if (admin)
+                    .my-3 
+                    form.row.row-cols-lg-auto.g-3.align-items-center(id='giveToken')
+                        .col-12
+                            label.visually-hidden(for='discordId')
+                            .input-group
+                                .input-group-text ID
+                                input.form-control(type='text' placeholder='Discord' id='discordId')
+                        .col-12
+                            label.visually-hidden(for='durationToken') Duration
+                            select.form-select(id='durationToken')
+                                option(value='43200000') 12 Hours
+                                option(value='86400000') 1 Day
+                                option(value='604800000') 7 Day
+                                option(value='1296000000') 15 Day
+                                option(value='2592000000') 30 Day
+                        .col-12
+                            button.btn.btn-dark(type='submit') Submit
+
             .col-sm-12.col-md-12.col-lg-8
                 .card.mb-3.gap-3.bg-body-tertiary
                     .card-header.fw-bold Token status

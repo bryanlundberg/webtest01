@@ -25,11 +25,20 @@ for (let j = 0; j < buttonsRefresh.length; j++) {
     const request = await fetch(`${url}/refresh/${inputs[j].value}`, { method: 'POST' })
     if (!request.ok) tooltip.setContent({ '.tooltip-inner': 'Something fail, try again' })
     const response = await request.json()
-    console.log(response)
     if (response.completed) tooltip.setContent({ '.tooltip-inner': 'Completed!' })
     setTimeout(() => {
       tooltip.setContent({ '.tooltip-inner': 'Refresh' })
     }, 1500)
-    console.log(request)
+  })
+}
+
+const tokenForm = document.querySelector('#giveToken')
+if (tokenForm) {
+  tokenForm.addEventListener('submit', async (e) => {
+    const idUser = document.querySelector('#discordId').value
+    const duration = document.querySelector('#durationToken').value
+    const url = new URL(window.location.href)
+
+    await fetch(`${url.origin}/payment/custom/${idUser}/${duration}`, { method: 'POST' })
   })
 }

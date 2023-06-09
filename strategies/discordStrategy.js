@@ -26,7 +26,6 @@ passport.use(
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
-        console.log(profile)
         const user = await User.findOneAndUpdate(
           {
             discordId: profile.id
@@ -55,7 +54,6 @@ passport.use(
         const savedUser = await newUser.save()
         done(null, savedUser)
       } catch (error) {
-        console.error(error)
         return done(err, null)
       }
     }

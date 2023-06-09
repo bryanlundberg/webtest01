@@ -17,9 +17,11 @@ exports.dashboard = async (req, res, next) => {
   const tokens = await Token.find({
     owner: req.user._id
   }).sort({ endDate: -1 })
+  const admin = req.user.discordId === '369257760593936402'
   res.render('dashboard', {
     title: 'Dashboard',
-    tokens
+    tokens,
+    admin
   })
 }
 
