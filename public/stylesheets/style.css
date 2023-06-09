@@ -83,7 +83,6 @@
   }
 }
 
-/* Aplica la animación al elemento que deseas zoom */
 .zoom-effect {
   animation: zoom 10s infinite;
 }

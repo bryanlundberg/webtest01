@@ -7,17 +7,18 @@ exports.verifyToken = async (req, res) => {
     const { tokenString, hwid } = req.params
     const tokenStatus = await Token.findOne({ token: tokenString })
     if (!tokenStatus) throw new Error('Not valid tokenString')
-    if (tokenStatus.hwid === '') tokenStatus.hwid = hwid
+    if (tokenStatus.hwid === '') {
+      tokenStatus.hwid = hwid
+      await tokenStatus.save()
+    }
     const date = Date.now()
     const validity = tokenStatus.endDate
-    if (tokenStatus.hwid !== hwid || date >= validity) {
-      return res.json({ correct: false })
-    }
-    await tokenStatus.save()
-    console.log(tokenStatus)
-    res.json({ correct: true })
+    if (tokenStatus.hwid !== hwid) return res.json({ correct: false, msg: 'Already in use' })
+    if (date >= validity) return res.json({ correct: false, msg: 'Expired' })
+
+    return res.json({ correct: true, msg: 'Active' })
   } catch (error) {
-    res.status(404).json({ correct: false })
+    res.json({ correct: false, msg: 'Not exist' })
   }
 }
 
