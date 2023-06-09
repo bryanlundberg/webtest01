@@ -1,17 +1,12 @@
 const urlRaw = 'https://waruniversebot.com/package.json'
 
-document.addEventListener('DOMContentLoaded', loadVersions)
-
-async function loadVersions () {
+document.addEventListener('DOMContentLoaded', async () => {
   try {
-    const botVersion = document.querySelector('#botVersion')
-    const imagesVersion = document.querySelector('#imagesVersion')
-    const supportVersion = document.querySelector('#supportVersion')
     const url = await fetch(urlRaw)
     const responseJson = await url.json()
-    botVersion.textContent = `${responseJson.lastVersion}`
-    imagesVersion.textContent = `${responseJson.imagesVersion}`
-    supportVersion.textContent = `${responseJson.supportVersion}`
+    document.querySelector('#botVersion').textContent = `${responseJson.lastVersion}`
+    document.querySelector('#imagesVersion').textContent = `${responseJson.imagesVersion}`
+    document.querySelector('#supportVersion').textContent = `${responseJson.supportVersion}`
   } catch (error) {
     const botVersion = document.querySelector('#botVersion')
     const imagesVersion = document.querySelector('#imagesVersion')
@@ -20,4 +15,4 @@ async function loadVersions () {
     imagesVersion.textContent = 'Failed to sync version'
     supportVersion.textContent = 'Failed to sync version'
   }
-}
+})
