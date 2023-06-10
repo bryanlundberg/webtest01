@@ -34,6 +34,7 @@ exports.createOrder = async (req, res) => {
       intent: 'CAPTURE',
       purchase_units: [
         {
+          description: `WarUniverse BOT (Token duration 30 days):${req.user._id}`,
           amount: {
             currency_code: 'USD',
             value: '5.00'
