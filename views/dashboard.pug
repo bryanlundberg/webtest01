@@ -5,10 +5,13 @@ block content
         .row.mx-auto
             .col-sm-12.col-md-12.col-lg-4
                 .card.mb-3.p-3.bg-body-tertiary
-                    if (user.avatar.substring(0,2) === 'a_')
-                        img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif')
+                    if (user.avatar)
+                        if (user.avatar.substring(0,2) === 'a_')
+                            img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif')
+                        else
+                            img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png')
                     else
-                        img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png')
+                        img.profile-border-img.m-2.mx-auto(src='images/discordblue.png')
                     .card-header.fw-bold.text-center Account details
                     .card-body.fw-bold
                         p UserId: 

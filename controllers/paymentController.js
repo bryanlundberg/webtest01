@@ -34,6 +34,7 @@ exports.createOrder = async (req, res) => {
       intent: 'CAPTURE',
       purchase_units: [
         {
+          description: `WarUniverse BOT (Token duration 30 days):${req.user._id}`,
           amount: {
             currency_code: 'USD',
             value: '5.00'
@@ -58,6 +59,7 @@ exports.createOrder = async (req, res) => {
         Authorization: `Bearer ${accessToken}`
       }
     })
+
     const responseData = await response.json()
     res.json(responseData)
   } catch (error) {
@@ -71,7 +73,7 @@ exports.captureOrder = async (req, res) => {
     const { token } = req.query
     const accessToken = await generateToken()
     // make a request
-    await fetch(`${PAYPAL_API_CHECKOUT}/orders/${token}/capture`, {
+    await fetch(`${PAYPAL_API_CHECKOUT}/${token}/capture`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
