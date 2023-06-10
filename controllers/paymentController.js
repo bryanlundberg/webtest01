@@ -58,6 +58,7 @@ exports.createOrder = async (req, res) => {
         Authorization: `Bearer ${accessToken}`
       }
     })
+
     const responseData = await response.json()
     res.json(responseData)
   } catch (error) {
@@ -71,7 +72,7 @@ exports.captureOrder = async (req, res) => {
     const { token } = req.query
     const accessToken = await generateToken()
     // make a request
-    await fetch(`${PAYPAL_API_CHECKOUT}/orders/${token}/capture`, {
+    await fetch(`${PAYPAL_API_CHECKOUT}/${token}/capture`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

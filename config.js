@@ -15,5 +15,4 @@ module.exports = {
   PAYPAL_HOST_CANCEL: process.env.NODE_ENV === 'development' ? `${process.env.HOST}/payment/cancel-payment` : `${process.env.LIVE_HOST}/payment/cancel-payment`,
   PAYPAL_TOKEN_AUTH: process.env.NODE_ENV === 'development' ? `Basic ${Buffer.from(`${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_SECRET_KEY}`).toString('base64')}` : `Basic ${Buffer.from(`${process.env.LIVE_PAYPAL_CLIENT_ID}:${process.env.LIVE_PAYPAL_SECRET_KEY}`).toString('base64')}`,
   PAYPAL_API_CHECKOUT: process.env.NODE_ENV === 'development' ? `${process.env.PAYPAL_API}/v2/checkout/orders` : `${process.env.LIVE_PAYPAL_API}/v2/checkout/orders`
-
 }
