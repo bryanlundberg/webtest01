@@ -23,10 +23,13 @@ html(lang='en')
           .col-md-3.text-end
             button.text-white.btn.btn-dark(data-bs-toggle='dropdown' aria-expanded='false')
               span 
-                if (user.avatar.substring(0,2) === 'a_')
-                  img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif' width='25' height='25' alt='own user discord avatar')
+                if (user.avatar)
+                  if (user.avatar.substring(0,2) === 'a_')
+                    img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif' width='25' height='25')
+                  else
+                    img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png' width='25' height='25')
                 else
-                  img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png' width='25' height='25' alt='own user discord avatar')
+                  img.profile-border-img.m-2.mx-auto(src='images/discordblue.png' width='25' height='25')
               span   #{user.username}
               span 
                 svg.bi.bi-caret-down-fill(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
