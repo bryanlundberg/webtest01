@@ -1,4 +1,5 @@
 const Token = require('../models/Token')
+const { ADMIN_ID } = require('../config')
 
 exports.home = (req, res) => {
   res.render('index', { title: 'Welcome' })
@@ -17,7 +18,7 @@ exports.dashboard = async (req, res, next) => {
   const tokens = await Token.find({
     owner: req.user._id
   }).sort({ endDate: -1 })
-  const admin = req.user.discordId === '369257760593936402'
+  const admin = req.user.discordId === ADMIN_ID
   res.render('dashboard', {
     title: 'Dashboard',
     tokens,
