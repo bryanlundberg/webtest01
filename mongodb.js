@@ -5,7 +5,7 @@ mongoose.set('strictQuery', false)
 
 async function startMongooseDB () {
   try {
-    const a = await mongoose.connect(
+    await mongoose.connect(
             `mongodb+srv://${USER}:${PASSWORD}@cluster0.y0eyldh.mongodb.net/${DB}?retryWrites=true&w=majority`
     )
   } catch (error) {
