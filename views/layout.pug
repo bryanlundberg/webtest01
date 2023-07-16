@@ -14,24 +14,24 @@ html(lang='en' data-bs-theme="light")
 
   body.p-0.m-0
     if (user)
-      .container-fluid.blur-nav
+      .container-fluid.blur-nav.bg-dark.text-light
         header.d-flex.flex-wrap.align-items-center.justify-content-center.justify-content-md-between.py-3.mb-4.border-bottom
           .col.mb-2.mb-md-0.d-flex.align-items-center
             a.d-inline-flex.link-body-emphasis.text-decoration-none(href='/')
               img(src="../images/logo.png" width="56px" height="48px" alt='logo from website')
           .col.d-flex.justify-content-center
             ul.nav.nav-underline
-              li
-                a.nav-link(class="link-dark link-underline link-underline-opacity-0" href='/dashboard') 
+              li.nav-item
+                a.nav-link(class="link-light link-underline link-underline-opacity-0" href='/dashboard') 
                   span Dashboard
               li
-                a.nav-link(class="link-dark link-underline link-underline-opacity-0" href='/version') 
+                a.nav-link(class="text-light link-underline link-underline-opacity-0" href='/version') 
                   span Version
               li
-                a.nav-link(class="link-dark link-underline link-underline-opacity-0" href='/pricing')
+                a.nav-link(class="text-light link-underline link-underline-opacity-0" href='/pricing')
                   span Pricing
               li
-                a.nav-link(class="link-dark link-underline link-underline-opacity-0" href='/faq')
+                a.nav-link(class="text-light link-underline link-underline-opacity-0" href='/faq')
                   span FAQ
           .col.text-end
             i.me-3(class="bi bi-brightness-high-fill")
@@ -44,7 +44,7 @@ html(lang='en' data-bs-theme="light")
                   img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png' width='32' height='32')
               else
                 img.profile-border-img.m-2.mx-auto(src='images/discordblue.png' width='25' height='25')
-            ul.dropdown-menu
+            ul.dropdown-menu.z-3
               li
                 a.dropdown-item(href='https://discord.gg/BxZNT2jesN' target='_blank')
                   span
