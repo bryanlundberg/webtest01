@@ -1,3 +1,4 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css");
 
 .bg-image {
   background-image: url('../images/blob-scene-haikei.svg');
@@ -85,4 +86,9 @@
 
 .zoom-effect {
   animation: zoom 10s infinite;
+}
+
+.blur-nav {
+  backdrop-filter: blur(1.5rem);
+  background-color: transparent;
 }
