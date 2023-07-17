@@ -1,34 +1,45 @@
 extends layout
 
 block content
-  .container
-    .row.my-5
-      .col-sm-12.col-md-12.col-lg-6.d-flex.flex-column.justify-content-center.bg-image
-        h1.display-5.fw-bold.mb-3 Conquer the Cosmos with Confidence
-        p.mb-2.fs-5.mb-4 Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua.
-        .d-grid.gap-2.d-sm-flex.justify-content-start
+  .container-fluid.min-vh-100
+    .row.my-5.g-5
+      .col-sm-12.col-md-12.col-lg-6.d-flex.flex-column.justify-content-center.bg-image.px-5
+        h1.display-5.fw-bold.mb-3.w-75.ps-5 Conquer the Cosmos with Confidence
+        p.mb-2.fs-5.mb-4.w-75.ps-5 Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua.
+        .d-grid.gap-2.d-sm-flex.justify-content-start.ps-5
           button.btn.btn-primary Get started 
           button.btn.btn-outline-secondary Learn more
-      .col-sm-12.col-md-12.col-lg-6
+      .col-sm-12.col-md-12.col-lg-6.px-5
+        video.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(id='intro' style='max-height: 580px' controls='' autoplay)
+          source(src='images/intro.mp4' type='video/mp4')
+          |   Your browser do not support the video.
+          img.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(src='images/game.png' alt='Vista previa del video')
+        p.fs-5.fst-italic.mx-auto.text-center We created everything you need, leave the boring work to us.
+  .container-fluid.min-vh-100.text-bg-dark
+    .row
+      .col-sm-12.col-md-12.col-lg-6.d-flex.flex-column.justify-content-center
         .ratio(style="--bs-aspect-ratio: 125%;")
           iframe.rounded.rounded-4.scale-down(src="ui/index.html" frameborder="0")
-  .container.vh-100.d-flex.flex-column.justufy-content-center.align-items-center.text-center
-    h1.display-5.fw-bold.mb-3 Preview
-    p.fs-3.w-75.fst-italic.mx-auto We created everything you need, leave the boring work to us.
-    video.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(id='intro' style='max-height: 580px' controls='' autoplay)
-      source(src='images/intro.mp4' type='video/mp4')
-      |   Your browser do not support the video.
-      img.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(src='images/game.png' alt='Vista previa del video' style='max-height: 580px')
+      .col-sm-12.col-md-12.col-lg-6.d-flex.flex-column.justify-content-center.bg-image
+        h1.display-5.text-center WUBOT Internal Features
+        ul.mt-3.fs-5
+          li.list-group-item.mb-2
+            i(class="bi bi-check-circle text-success")   
+            span   Simulate user gestures to nativage
+          li.list-group-item.mb-2
+            i(class="bi bi-check-circle text-success")   
+            span   Do not spam minimap clicks
+          li.list-group-item.mb-2
+            i(class="bi bi-check-circle text-success")   
+            span   Random move mouse on screen, not premade clicks
+          li.list-group-item.mb-2
+            i(class="bi bi-check-circle text-success")   
+            span   Random mouse speed while drag and drop click (pixel/second)
+          li.list-group-item.mb-2
+            i(class="bi bi-check-circle text-success")   
+            span   Random interval NPC/BOX 
+          li.list-group-item.mb-2
+            i(class="bi bi-check-circle text-success")   
+            span   Random delays during and after task
 
-  //-
-    .d-flex.flex-column
-      h1.titleLanding WUBOT
-      video.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(id='intro' style='max-height: 580px' controls='' autoplay)
-        source(src='images/intro.mp4' type='video/mp4')
-        |   Your browser do not support the video.
-        img.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(src='images/game.png' alt='Vista previa del video' style='max-height: 580px')
-
-      //- img.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(src='images/game.png' style='max-height: 580px')
-
-      p.fs-3.w-75.fst-italic.mx-auto We created everything you need, leave the boring work to us.
 
