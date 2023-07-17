@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ"
+      crossorigin="anonymous"
+    />
+    <style>
+      .active {
+        --bs-border-opacity: 1;
+        border-color: rgba(var(--bs-primary-rgb), var(--bs-border-opacity)) !important;
+      }
+    </style>
+  </head>
+  <body class="bg-secondary-subtle">
+    <div id="overallBotContainer">
+    <form class="container my-3" id="allSettings">
+      <ul class="nav nav-tabs d-flex justify-content-center border-primary">
+        <li class="nav-item">
+          <a
+            class="nav-link active"
+            href="#general"
+            data-bs-toggle="tab"
+            id="generalTab"
+            >General</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="#npc-killer"
+            data-bs-toggle="tab"
+            id="killerTab"
+            >NPC Killer</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="#box-collector"
+            data-bs-toggle="tab"
+            id="collectorTab"
+            >Box Collector</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="#webhook"
+            data-bs-toggle="tab"
+            id="webhookTab"
+            >Webhook</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="#settings"
+            data-bs-toggle="tab"
+            id="settingsTab"
+            >Settings</a
+          >
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="general">
+          <div
+            class="bg-dark border border-primary border rounded px-5 py-2 mt-3"
+          >
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="modulex" class="form-label">Module</label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <select
+                  class="form-select text-center"
+                  aria-label="Select module"
+                  id="modulex"
+                >
+                  <option value="BOX">BOX</option>
+                  <option value="NPC">NPC</option>
+                  <option value="BOX+NPC">BOX + NPC</option>
+                  <option value="GG" disabled>Star Missions</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="workMap" class="form-label">Work map</label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <select
+                  class="form-select text-center"
+                  aria-label="Select working map"
+                  id="workMap"
+                >
+                  <option disabled>─────VEGA─────</option>
+                  <option value="U-1">U-1</option>
+                  <option value="U-2">U-2</option>
+                  <option value="U-3">U-3</option>
+                  <option value="U-5">U-5</option>
+                  <option value="U-6">U-6</option>
+                  <option value="U-7">U-7</option>
+                  <option value="JVS">JVS</option>
+                  <option disabled>─────ORION─────</option>
+                  <option value="E-1">E-1</option>
+                  <option value="E-2">E-2</option>
+                  <option value="E-3">E-3</option>
+                  <option value="E-5">E-5</option>
+                  <option value="E-6">E-6</option>
+                  <option value="E-7">E-7</option>
+                  <option value="JVO">JVO</option>
+                  <option disabled>─────SOLAR─────</option>
+                  <option value="R-1">R-1</option>
+                  <option value="R-2">R-2</option>
+                  <option value="R-3">R-3</option>
+                  <option value="R-5">R-5</option>
+                  <option value="R-6">R-6</option>
+                  <option value="R-7">R-7</option>
+                  <option value="JSO">JSO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="basicHealth" class="form-label"
+                  >Basic repair health</label
+                >
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    aria-label="Recipient's username"
+                    aria-describedby="basic-addon2"
+                    id="basicHealth"
+                    min="15"
+                    max="95"
+                    required
+                  />
+                  <span class="input-group-text" id="basic-addon2">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="fightingHealth" class="form-label"
+                  >Fighting repair health
+                </label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="fightingHealth"
+                    min="10"
+                    max="95"
+                    required
+                  />
+                  <span class="input-group-text" id="basic-addon2">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="attackConfig" class="form-label"
+                  >Attack config</label
+                >
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="attackConfig"
+                    min="1"
+                    max="2"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="roamConfig" class="form-label">Roam config</label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="roamConfig"
+                    min="1"
+                    max="2"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="repairConfig" class="form-label"
+                  >Repair config</label
+                >
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="repairConfig"
+                    min="1"
+                    max="2"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="runConfig" class="form-label">Run config </label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="runConfig"
+                    min="1"
+                    max="2"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="limitDeaths" class="form-label">Limit deaths</label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="limitDeaths"
+                    min="1"
+                    max="999"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="waitInbase" class="form-label"
+                  >Wait in base after revive</label
+                >
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="waitInbase"
+                    min="10"
+                    max="999"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="waitInPortal" class="form-label"
+                  >Wait in portal after repair</label
+                >
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="waitInPortal"
+                    min="10"
+                    max="999"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="flyFromEnemies" class="form-label"
+                  >Fly from enemies
+                </label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value=""
+                    id="flyFromEnemies"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="borderMode" class="form-label">Border mode</label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value=""
+                    id="borderMode"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab NPC killer -->
+        <div class="tab-pane fade" id="npc-killer">
+          <div
+            class="bg-dark border border-primary border rounded px-5 py-2 mt-3"
+          >
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="distanceShooting" class="form-label"
+                  >Keep distance while shooting NPC
+                </label>
+              </div>
+              <div class="col-4">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value=""
+                    id="distanceShooting"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-3">
+              <table class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+                  <tr>
+                    <th class="text-center" scope="col" id="nameNpc">Name</th>
+                    <th class="text-center" scope="col" id="killNpc">Kill</th>
+                    <th class="text-center" scope="col" id="priorityNpc">Priority</th>
+                    <th class="text-center" scope="col" id="ammoNpc">Ammo</th>
+                    <th class="text-center" scope="col" id="rangeNpc">Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="hydroNpcKill" class="form-label"
+                        >Hydro</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="hydroNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityHydro"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="hydroAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeHydro"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="jentaNpcKill" class="form-label"
+                        >Jenta</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="jentaNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityJenta"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="jentaAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeJenta"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="maliNpcKill" class="form-label"
+                        >Mali</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="maliNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityMali"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="maliAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeMali"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="plarionNpcKill" class="form-label"
+                        >Plarion</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="plarionNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityPlarion"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="plarionAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangePlarion"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="motronNpcKill" class="form-label"
+                        >Motron</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="motronNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityMotron"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="motronAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeMotron"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="xeonNpcKill" class="form-label"
+                        >Xeon</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="xeonNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityXeon"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="xeonAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeXeon"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="bangoliourNpcKill" class="form-label"
+                        >Bangoliour</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="bangoliourNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityBangoliour"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="bangoliourAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeBangoliour"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="zavientosNpcKill" class="form-label"
+                        >Zavientos</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="zavientosNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityZavientos"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="zavientosAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeZavientos"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="magmiusNpcKill" class="form-label"
+                        >Magmius</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="magmiusNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityMagmious"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="magmiusAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeMagmious"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="raiderNpcKill" class="form-label"
+                        >Raider</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="raiderNpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityRaider"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="raiderAmmo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangeRaider"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="pyramidG1NpcKill" class="form-label"
+                        >Piramid-G1</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="pyramidG1NpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityPyramidG1"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="pyramidG1Ammo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangePyramidG1"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="pyramidG2NpcKill" class="form-label"
+                        >Piramid-G2</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="pyramidG2NpcKill"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="priorityPyramidG2"
+                            min="1"
+                            max="999"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="pyramidG2Ammo"
+                          style="min-width: 80px;"
+                        >
+                          <option value="1">X1</option>
+                          <option value="2">X2</option>
+                          <option value="3">X3</option>
+                          <option value="4">X4</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="input-group" style="max-width: 70px;">
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="rangePyramidG2"
+                            min="-50"
+                            max="10"
+                            step="5"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Box collector -->
+        <div class="tab-pane fade" id="box-collector">
+          <div
+            class="bg-dark border border-primary border rounded px-5 py-2 mt-3"
+          >
+            <div class="row my-3">
+              <table class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+                  <tr>
+                    <th class="text-center" scope="col" id="resourceName">
+                      Resource
+                    </th>
+                    <th class="text-center" scope="col" id="collectName">
+                      Collect
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="bonusBoxCollectable" class="form-label"
+                        >Bonus-box</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="bonusBoxCollectable"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="ceriumCollectable" class="form-label"
+                        >Cerium</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="ceriumCollectable"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="mercuryCollectable" class="form-label"
+                        >Mercury</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="mercuryCollectable"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="erbiumCollectable" class="form-label"
+                        >Erbium</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="erbiumCollectable"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="piritidCollectable" class="form-label"
+                        >Piritid</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="piritidCollectable"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="cargoboxCollectable" class="form-label"
+                        >Cargo-box</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value=""
+                            id="cargoboxCollectable"
+                          />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="row my-3">
+              <table class="table table-striped table-bordered table-hover">
+                <caption>
+                  <span id="textRequire">Require</span>
+                  <em class="text-primary-emphasis" id="textCargo">Cargo-box</em>
+                  <span id="textPara">activated</span>
+                </caption>
+                <thead class="thead-dark">
+                  <tr>
+                    <th class="text-center" scope="col" id="autoRefineLabel">
+                      Enrichment
+                    </th>
+                    <th class="text-center" scope="col" id="resourceLabel">
+                      Resource
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="chooseRefineLacer" class="form-label"
+                        >Lacers</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="chooseRefineLacer"
+                        >
+                          <option value="none">NONE</option>
+                          <option value="DARKONIT">DARKONIT</option>
+                          <option value="URANIT">URANIT</option>
+                          <option value="DUNGID">DUNGID</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="chooseRefineRockets" class="form-label"
+                        >Rockets</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="chooseRefineRockets"
+                        >
+                          <option value="none">NONE</option>
+                          <option value="DARKONIT">DARKONIT</option>
+                          <option value="URANIT">URANIT</option>
+                          <option value="DUNGID">DUNGID</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="chooseRefineShields" class="form-label"
+                        >Shields</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="chooseRefineShields"
+                        >
+                          <option value="none">NONE</option>
+                          <option value="URANIT">URANIT</option>
+                          <option value="AZURIT">AZURIT</option>
+                          <option value="XUREON">XUREON</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="text-center align-middle" scope="row">
+                      <label for="chooseRefineEngines" class="form-label"
+                        >Engines</label
+                      >
+                    </td>
+                    <td class="text-center align-middle">
+                      <div class="d-flex justify-content-center">
+                        <select
+                          class="form-select w-75 text-center"
+                          aria-label="Default select example"
+                          id="chooseRefineEngines"
+                        >
+                          <option value="none">NONE</option>
+                          <option value="URANIT">URANIT</option>
+                          <option value="AZURIT">AZURIT</option>
+                          <option value="XUREON">XUREON</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Webhook -->
+        <div class="tab-pane fade" id="webhook">
+          <div
+            class="bg-dark border border-primary border rounded px-5 py-2 mt-3"
+          >
+            <div class="row my-3">
+              <div class="col-8">
+                <label for="enableWebhook" class="form-label"
+                  >Enable webhook</label
+                >
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value=""
+                    id="enableWebhook"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="timeToSendWebhook" class="form-label"
+                  >Custom time to send a webhook (sec)</label
+                >
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="timeToSendWebhook"
+                    min="10"
+                    max="999"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="mb-3">
+                <label for="urlWebhook" class="form-label"
+                  >Your webhook URL</label
+                >
+                <div class="input-group">
+                  <input
+                    type="text"
+                    onclick="select()"
+                    class="form-control"
+                    id="urlWebhook"
+                  />
+                </div>
+                <div
+                  class="form-text text-wrap overflow-x-auto"
+                  id="basic-addon4"
+                >
+                  https://discord.com/api/webhooks/1096471554113687613/ZgH5YUsWm6z9Gi-WL_Rs4FuHX_g3QALZN_b0qe_-rgj3IJAO1BJ2SBDSpCExK8139TXv
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Settings -->
+        <div class="tab-pane fade" id="settings">
+          <div
+            class="bg-dark border border-primary border rounded px-5 py-2 mt-3"
+          >
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="chooseLanguage" class="form-label">Language</label>
+              </div>
+              <div class="col-4">
+                <select class="form-select" id="chooseLanguage">
+                  <option value="en">English</option>
+                  <option value="es">Español</option>
+                  <option value="es_latam">Español Latam</option>
+                  <option value="tr">Türkçe</option>
+                  <option value="de">Deutsch</option>
+                  <option value="fr">Français</option>
+                  <option value="ru">Русский</option>
+                  <option value="pt">Português</option>
+                  <option value="cs">Čeština</option>
+                  <option value="it">Italiano</option>
+                  <option value="pl">Polski</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="pauseInterval" class="form-label">Program pause interval (min)</label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="pauseInterval"
+                    min="1"
+                    max="120"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+    
+            <div class="row my-2">
+              <div class="col-8">
+                <label for="pausedTime" class="form-label">Program paused time (min)</label>
+              </div>
+              <div class="col-4 d-flex justify-content-center">
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="pausedTime"
+                    min="1"
+                    max="30"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="container my-3 py-2 bg-dark-subtle border border-primary-subtle rounded rounded-3 text-center">
+              <label for="tokenString" class="form-label">Authentication token:</label>
+              <input
+                type="text"
+                class="form-control mx-auto"
+                id="tokenString"
+                onclick="select()"
+                required
+              />
+                <p class="mt-2">Status: 
+                  <span id="statusToken" class="text-danger">
+                    Invalid
+                  </span>
+                </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="vstack gap-2 col-md-5 mx-auto my-2">
+        <button type="submit" class="btn btn-outline-danger" id="play" disabled>
+          Start
+        </button>
+      </div>
+      <div class="vstack gap-2 col-md-5 mx-auto">
+        <button type="button" class="btn btn-light" id="calibrate">
+          Calibrate screen / Save settings
+        </button>
+      </div>
+    </form>
+  </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"
+      integrity="sha384-zYPOMqeu1DAVkHiLqWBUTcbYfZ8osu1Nd6Z89ify25QV9guujx43ITvfi12/QExE"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.min.js"
+      integrity="sha384-Y4oOpwW3duJdCWv5ly8SCFYWqFDsfob/3GkgExXKV4idmbt98QcxXYs9UoXAB7BZ"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
