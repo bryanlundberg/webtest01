@@ -13,8 +13,8 @@ block content
         p.mb-2.fs-5.mb-4.w-75.ps-5 Introducing 
           span WUBOT
           span , the epitome of sophistication among pixel BOTs, boasting impeccable performance without any downtime.
-        .d-grid.gap-2.d-sm-flex.justify-content-start.ps-5
-          a.btn.btn-primary(role="button" href='/auth/discord') Get started 
+        .gap-3.d-flex.justify-content-start.ps-5
+          a.btn.btn-primary(role="button" href='/auth/discord') Get started
           a.btn.btn-secondary(role="button" href="#features") Learn more
       .col-sm-12.col-md-12.col-lg-7.d-flex.flex-column.justify-content-center.align-items-center.mb-5
         video.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(id='intro' style='max-height: 580px' controls='' autoplay)
@@ -22,13 +22,13 @@ block content
           |   Your browser do not support the video.
           img.img-fluid.mx-auto.rounded.rounded-5.border.border-2.border-black.my-3.drop-shadow(src='images/game.png' alt='Vista previa del video')
         p.fs-5.fst-italic.mx-auto.text-center We created everything you need, leave the boring work to us.
-  .container-fluid.min-vh-100.text-bg-dark.pb-5.bg-image-dark
-    #features.row
-      .col-sm-12.col-md-12.col-lg-7.col-xl-6.d-flex.justify-content-center.align-items-center
+  .container-fluid.text-bg-dark.pb-5.bg-image-dark
+    #features.row.min-vh-100
+      .col-12.col-sm-12.col-md-12.col-lg-6.col-xl-6.col-xxl-5.d-flex.justify-content-center.align-items-center
         .ratio(style="--bs-aspect-ratio: 120%;")
           iframe.w-100.h-100.rounded.rounded-4.scale-down(src="ui/index.html")
-      .col-sm-12.col-md-12.col-lg-8.col-xl-6.d-flex.flex-column.justify-content-center
-        .mb-5.pb-5
+      .col-12.col-sm-12.col-md-12.col-lg-6.col-xl-6.col-xxl-7.d-flex.flex-column.justify-content-center.align-items-center
+        .m-5.pb-5
           h1.display-5.mb-5.ms-3 WUBOT Internal Features
           ul.mt-3.fs-5
             li.list-group-item.mb-2.d-flex.gap-3
@@ -54,5 +54,3 @@ block content
               span Do not spam minimap clicks
             li.list-group-item.my-5.d-flex.gap-3  
               span.fs-6 Plus a lot more custom settings that you can set before start!
-
-

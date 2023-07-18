@@ -11,7 +11,7 @@ html(lang='en' data-bs-theme='light')
     link(rel='preconnect' href='https://fonts.googleapis.com')
     link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin='')
     link(href='https://fonts.googleapis.com/css2?family=Gruppo&family=Lato&family=Permanent+Marker&display=swap' rel='stylesheet')
-    script(src="/javascripts/theme.js") 
+    script(src="/javascripts/theme.js")
   body.p-0.m-0
     if (user)
       nav.navbar.navbar-expand-sm.bg-dark.mb-5
@@ -61,9 +61,10 @@ html(lang='en' data-bs-theme='light')
     else
       nav.navbar.navbar-expand-lg.bg-transparent
         .container-fluid.d-flex.justify-content-between
-          a.navbar-brand.d-flex.align-items-center(href='/')
-            img(src="../images/logo.png" width="56px" height="48px" alt='website logos')
-            span.p-0.m-0.bodyLanding.fs-2 WUBOT
+          div.d-flex.align-items-center.justify-content-center.gap-3
+            a.navbar-brand.d-flex.align-items-center(href='/')
+              img(src="../images/logo.png" width="56px" height="48px" alt='website logos')
+              span.p-0.m-0.bodyLanding.fs-2 WUBOT
 
             div
               div(class="vr d-none d-lg-flex h-100 mx-lg-2 text-white")
