@@ -29,44 +29,56 @@ block content
                         span Whats new?
                     // Modal
                     #whatsNew.modal.fade(tabindex='-1' aria-labelledby='exampleModalLabel' aria-hidden='true')
-                        .modal-dialog.modal-dialog-centered
-                            .modal-content
+                        .modal-dialog
+                            .modal-content.modal-dialog-scrollable
                                 .modal-header
-                                    h1#exampleModalLabel.modal-title.fs-5 Modal title
+                                    h1#exampleModalLabel.modal-title.fs-5 WUBOT Update - Version X.X.X
                                     button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
                                 .modal-body
-                                    p ...
+                                    ul 
+                                        li New Features:
+                                            ul 
+                                                li Feature 1: Description of the new feature and its benefits.
+                                                li Feature 2: Description of the new feature and its benefits.
+                                        li Enhancements:
+                                            ul 
+                                                li Enhancements 1: Description of the new Enhancements and its benefits.
+                                                li Enhancements 2: Description of the new Enhancements and its benefits.
+                                        li Bug Fixes:
+                                            ul 
+                                                li Bug Fix 1: Description of the resolved bug and its impact on the software.
+                                                li Bug Fix 2: Description of the resolved bug and its impact on the software.
                                 .modal-footer
                                     button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
-        .row.row-cols-2.g-4.my-3
+        .row.row-cols-1.row-cols-md-2.g-4.my-3
             .col
                 a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_IMAGES_PART1.pdf" target="_blank")
                     .card.bg-body-tertiary
-                        h2.card-header Guide 1/3
+                        h2.card-header Setup Client
                         .card-body
                             img.img-fluid.d-block.mx-auto.rounded.rounded-4.shadow-lg(style="max-height: 250px;" src="images/Screenshot_5.png", alt="miniature doing reference to a desktop")
-                            h3 Configure client
+                            h3 Guide 1/4
             .col
                 a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_INGAME_PART2.pdf" target="_blank")
                     .card.bg-body-tertiary
-                        h2.card-header Guide 2/3
+                        h2.card-header In-game Settings
                         .card-body
                             img.img-fluid.d-block.mx-auto.rounded.rounded-4.shadow-lg(style="max-height: 250px;" src="images/Screenshot_6.png", alt="miniature doing reference to settings")
-                            h3 In-game settings
+                            h3 Guide 2/4
             .col
                 a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_WEBHOOK_PART3.pdf" target="_blank")
                     .card.bg-body-tertiary
-                        h2.card-header Guide 3/3 (Optional)
+                        h2.card-header Webhooks 
                         .card-body
                             img.img-fluid.d-block.mx-auto.rounded.rounded-4.shadow-lg(style="max-height: 250px;" src="images/cel2.png", alt="miniature doing reference to notifications")
-                            h3 Webhooks
+                            h3 Guide 3/4 (Optional)
             .col
                 a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_WEBHOOK_PART3.pdf" target="_blank")
                     .card.bg-body-tertiary
-                        h2.card-header Guide 4/4 (Optional)
+                        h2.card-header Play in Background (VM)
                         .card-body
                             img.img-fluid.d-block.mx-auto.rounded.rounded-4.shadow-lg(style="max-height: 250px;" src="images/Screenshot_7.png", alt="miniature doing reference to notifications")
-                            h3 Webhooks
+                            h3 Guide 4/4 (Optional)
     .py-5
     include footer.pug
     script(src='javascripts/version.js')

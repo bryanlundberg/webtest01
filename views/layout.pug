@@ -1,5 +1,5 @@
 doctype html
-html(lang='en' data-bs-theme="dark")
+html(lang='en' data-bs-theme="light")
   head
     title= 'War Universe BOT - '+title
     meta(name="viewport" content="width=device-width")
@@ -34,23 +34,27 @@ html(lang='en' data-bs-theme="dark")
             .d-flex.align-items-center.justify-content-center
               i.mx-2.text-bg-dark.d-block(class="bi bi-brightness-high-fill")
               i.mx-2.text-bg-dark.d-block(class="bi bi-moon-stars-fill")
-              button.d-block.blur-nav.border-0(data-bs-toggle='dropdown' aria-expanded='false')
-                if (user.avatar)
-                  if (user.avatar.substring(0,2) === 'a_')
-                    img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif' width='32' height='32')
+
+              .flex-shrink-0.dropdown
+                a(href="#" class="text-light d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false")
+                  if (user.avatar)
+                    if (user.avatar.substring(0,2) === 'a_')
+                      img.rounded-circle(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif' width='32' height='32')
+                    else
+                      img.rounded-circle(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png' width='32' height='32')
                   else
-                    img.profile-border-img.m-2.mx-auto(src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png' width='32' height='32')
-                else
-                  img.profile-border-img.m-2.mx-auto(src='images/discordblue.png' width='25' height='25')
-              ul.dropdown-menu.dropdown-menu-end
-                li
-                  a.dropdown-item(href='https://discord.gg/BxZNT2jesN' target='_blank')
-                    i(class="bi bi-discord") 
-                    span Join discord
-                li
-                  a.dropdown-item(href='/logout') 
-                    i(class="bi bi-door-open-fill")
-                    span Logout
+                    img.rounded-circle(src='images/discordblue.png' width='32' height='32')
+
+                ul.dropdown-menu.text-small.shadow.dropdown-menu-end
+                  li
+                    a.dropdown-item(href='https://discord.gg/BxZNT2jesN' target='_blank')
+                      i(class="bi bi-discord") 
+                      span Join discord
+                  li
+                    a.dropdown-item(href='/logout') 
+                      i(class="bi bi-door-open-fill")
+                      span Logout
+
     else
       nav.navbar.navbar-expand-lg.bg-transparent
         .container-fluid.d-flex.justify-content-between
