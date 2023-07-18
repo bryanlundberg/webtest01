@@ -1,5 +1,5 @@
 doctype html
-html(lang='en' data-bs-theme="light")
+html(lang='en' data-bs-theme='light')
   head
     title= 'War Universe BOT - '+title
     meta(name="viewport" content="width=device-width")
@@ -11,7 +11,7 @@ html(lang='en' data-bs-theme="light")
     link(rel='preconnect' href='https://fonts.googleapis.com')
     link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin='')
     link(href='https://fonts.googleapis.com/css2?family=Gruppo&family=Lato&family=Permanent+Marker&display=swap' rel='stylesheet')
-
+    script(src="/javascripts/theme.js") 
   body.p-0.m-0
     if (user)
       nav.navbar.navbar-expand-sm.bg-dark.mb-5
@@ -32,8 +32,11 @@ html(lang='en' data-bs-theme="light")
                 a.nav-link(class="text-light link-underline link-underline-opacity-0" href='/faq') FAQ
           .d-none.d-sm-block.text-end
             .d-flex.align-items-center.justify-content-center
-              i.mx-2.text-bg-dark.d-block(class="bi bi-brightness-high-fill")
-              i.mx-2.text-bg-dark.d-block(class="bi bi-moon-stars-fill")
+              i.mx-2.text-bg-dark.d-block(id="iconTheme" class="bi bi-brightness-high-fill")
+
+              div 
+                div(class="vr d-none d-lg-flex h-100 mx-lg-2 text-white")
+                hr(class="d-lg-none my-2 text-white-50")
 
               .flex-shrink-0.dropdown
                 a(href="#" class="text-light d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false")
