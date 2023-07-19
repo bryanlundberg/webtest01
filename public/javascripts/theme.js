@@ -18,14 +18,13 @@ const setTheme = (toggled = false) => {
 
   if (theme === 'light') {
     htmlTheme.setAttribute('data-bs-theme', 'light')
-    iconTheme.classList.remove("bi", "bi-moon-stars-fill", "text-info")
+    iconTheme.classList.remove('bi', 'bi-moon-stars-fill', 'text-info')
     iconTheme.classList.add('bi', 'bi-brightness-high-fill', 'text-warning')
   }
 
   if (theme === 'dark') {
     htmlTheme.setAttribute('data-bs-theme', 'dark')
-    iconTheme.classList.remove("bi", "bi-brightness-high-fill", "text-warning")
-    iconTheme.classList.add("bi", "bi-moon-stars-fill", "text-info")
-    return
+    iconTheme.classList.remove('bi', 'bi-brightness-high-fill', 'text-warning')
+    iconTheme.classList.add('bi', 'bi-moon-stars-fill', 'text-info')
   }
 }

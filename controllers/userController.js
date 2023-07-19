@@ -16,8 +16,11 @@ exports.logout = (req, res) => {
 
 exports.dashboard = async (req, res, next) => {
   const admin = req.user.discordId === ADMIN_ID
+  const someToken = await Token.findOne({ owner: req.user._id })
+  console.log(someToken)
   res.render('dashboard', {
     title: 'Dashboard',
+    someToken,
     admin
   })
 }
