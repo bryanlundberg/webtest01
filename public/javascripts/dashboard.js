@@ -1,44 +1,53 @@
-
-const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
-
-const buttonsCopy = document.querySelectorAll('.button-copy')
-const buttonsRefresh = document.querySelectorAll('.button-refresh')
-const inputs = document.querySelectorAll('.input-string-token')
-
-for (let x = 0; x < buttonsCopy.length; x++) {
-  buttonsCopy[x].addEventListener('click', (e) => {
-    navigator.clipboard.writeText(inputs[x].value)
-    const tooltip = bootstrap.Tooltip.getInstance(`#b_${x}`)
-    tooltip.setContent({ '.tooltip-inner': 'Copied' })
-    setTimeout(() => {
-      tooltip.setContent({ '.tooltip-inner': 'Copy to clipboard' })
-    }, 800)
-  })
-}
-
-for (let j = 0; j < buttonsRefresh.length; j++) {
-  buttonsRefresh[j].addEventListener('click', async (e) => {
-    const tooltip = bootstrap.Tooltip.getInstance(`#r_${j}`)
-    tooltip.setContent({ '.tooltip-inner': 'Refreshing...' })
-    const url = window.location.href
-    const request = await fetch(`${url}/refresh/${inputs[j].value}`, { method: 'POST' })
-    if (!request.ok) tooltip.setContent({ '.tooltip-inner': 'Something fail, try again' })
-    const response = await request.json()
-    if (response.completed) tooltip.setContent({ '.tooltip-inner': 'Completed!' })
-    setTimeout(() => {
-      tooltip.setContent({ '.tooltip-inner': 'Refresh' })
-    }, 1500)
-  })
-}
-
 const tokenForm = document.querySelector('#giveToken')
 if (tokenForm) {
   tokenForm.addEventListener('submit', async (e) => {
     const idUser = document.querySelector('#discordId').value
     const duration = document.querySelector('#durationToken').value
     const url = new URL(window.location.href)
-
     await fetch(`${url.origin}/payment/custom/${idUser}/${duration}`, { method: 'POST' })
   })
 }
+
+const getUserTokens = async () => {
+  const url = new URL(window.location.href)
+  const request = await fetch(`${url}/tokens`, { method: 'POST' })
+  if (!request.ok) throw new Error('Error getting tokenList')
+  const tokenList = await request.json()
+  return tokenList
+}
+
+const renderOptionsList = (tokens) => {
+  const tokenListNode = document.querySelector('#token-list')
+  tokens.forEach(element => {
+    const option = document.createElement('option')
+    option.textContent = `[${element.status === true ? 'Active' : 'Expired'}] - ${element.token.substring(0, 8)}`
+    option.value = `${element.token}`
+    tokenListNode.appendChild(option)
+  })
+}
+
+function updateToken (tokens) {
+  const choosedToken = document.querySelector('#token-list')
+  const stringToken = document.querySelector('#input-string-token')
+  const headerToken = document.querySelector('#token-header')
+  for (let i = 0; i < tokens.length; i++) {
+    if (choosedToken.value === tokens[i].token) {
+      headerToken.textContent = `${tokens[i].quality} - ${tokens[i].timeLeft} [${tokens[i].startTime} - ${tokens[i].endTime}]`
+      stringToken.value = `${tokens[i].token}`
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const tokens = await getUserTokens()
+    console.log(tokens)
+    renderOptionsList(tokens)
+    updateToken(tokens)
+    document.querySelector('#token-list').addEventListener('change', () => {
+      updateToken(tokens)
+    })
+  } catch (error) {
+    console.log(error)
+  }
+})

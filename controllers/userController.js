@@ -15,13 +15,9 @@ exports.logout = (req, res) => {
 }
 
 exports.dashboard = async (req, res, next) => {
-  const tokens = await Token.find({
-    owner: req.user._id
-  }).sort({ endDate: -1 })
   const admin = req.user.discordId === ADMIN_ID
   res.render('dashboard', {
     title: 'Dashboard',
-    tokens,
     admin
   })
 }
@@ -55,5 +51,35 @@ exports.refreshToken = async (req, res, next) => {
   } catch (err) {
     console.log(err)
     return res.status(404).json({ completed: false })
+  }
+}
+
+exports.tokenList = async (req, res) => {
+  try {
+    const tokens = await Token.find({
+      owner: req.user._id
+    }).sort({ endDate: -1 })
+
+    if (tokens.length <= 0) return res.json(tokens)
+
+    for (let x = 0; x < tokens.length; x++) {
+      const token = tokens[x]
+      const status = token.status
+      const timeLeft = token.timeLeft
+      const startTime = token.startTime
+      const endTime = token.endTime
+
+      tokens[x] = {
+        ...token.toJSON(),
+        status,
+        timeLeft,
+        startTime,
+        endTime
+      }
+    }
+
+    res.json(tokens)
+  } catch (error) {
+    console.log(error)
   }
 }
