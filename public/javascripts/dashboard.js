@@ -26,7 +26,7 @@ const renderOptionsList = (tokens) => {
   })
 }
 
-function updateToken (tokens) {
+const updateToken = (tokens) => {
   const choosedToken = document.querySelector('#token-list')
   const stringToken = document.querySelector('#input-string-token')
   const headerToken = document.querySelector('#token-header')
@@ -38,15 +38,48 @@ function updateToken (tokens) {
   }
 }
 
+const initializeTooltips = () => {
+  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+  const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new window.bootstrap.Tooltip(tooltipTriggerEl))
+}
+
+const clipboard = () => {
+  const stringToken = document.querySelector('#input-string-token')
+  navigator.clipboard.writeText(stringToken.value)
+  const tooltip = window.bootstrap.Tooltip.getInstance('#copy-button')
+  tooltip.setContent({ '.tooltip-inner': 'Copied' })
+  document.querySelector('#copy-icon').classList.remove('bi', 'bi-clipboard')
+  document.querySelector('#copy-icon').classList.add('bi', 'bi-check2')
+  setTimeout(() => {
+    tooltip.setContent({ '.tooltip-inner': 'Copy to clipboard' })
+    document.querySelector('#copy-icon').classList.remove('bi', 'bi-check2')
+    document.querySelector('#copy-icon').classList.add('bi', 'bi-clipboard')
+  }, 800)
+}
+
+const refresh = async () => {
+  const stringToken = document.querySelector('#input-string-token')
+  const tooltip = window.bootstrap.Tooltip.getInstance('#refresh-button')
+  tooltip.setContent({ '.tooltip-inner': 'Refreshing...' })
+  const url = window.location.href
+  const request = await fetch(`${url}/refresh/${stringToken.value}`, { method: 'POST' })
+  if (!request.ok) tooltip.setContent({ '.tooltip-inner': 'Something fail, try again' })
+  const response = await request.json()
+  if (response.completed) tooltip.setContent({ '.tooltip-inner': 'Completed!' })
+  setTimeout(() => {
+    tooltip.setContent({ '.tooltip-inner': 'Refresh' })
+  }, 1500)
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     const tokens = await getUserTokens()
-    console.log(tokens)
     renderOptionsList(tokens)
     updateToken(tokens)
-    document.querySelector('#token-list').addEventListener('change', () => {
-      updateToken(tokens)
-    })
+    document.querySelector('#token-list').addEventListener('change', () => updateToken(tokens))
+    document.querySelector('#copy-button').addEventListener('click', () => clipboard())
+    document.querySelector('#refresh-button').addEventListener('click', async () => await refresh())
+    initializeTooltips()
   } catch (error) {
     console.log(error)
   }
