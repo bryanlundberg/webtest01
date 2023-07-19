@@ -12,7 +12,7 @@ block content
             h3.mb-3 Token duration: 30 days
             p.mb-2 War universe BOT (WUBOT), helps you maximize your daily earnings so you can grow your account for the day you are ready for galactic combat.
           .d-flex.ms-3.gap-3.mb-2
-            div.align-middle.text-warning Whats included?
+            div.align-middle.fw-semibold Whats included?
             hr.flex-grow-1
           .row.row-cols-2.row-cols-sm-2.ms-3.my-3
             div.col.d-flex.gap-2.align-items-center
@@ -54,11 +54,11 @@ block content
         .col-12.col-sm-12.col-md-12.col-lg-6.p-0.p-2
           .h-100.border.border-1.rounded.rounded-4.bg-light-subtle.p-4
             .w-75.h-100.mx-auto.d-flex.flex-column.align-items-center.justify-content-center
-              p.fs-5.fw-bold Single payment
+              p.fs-5.fw-medium Single payment
               p.fs-1.fw-bold $5 
                 span.fs-6 USD 
               if (user)
-                button.btn.btn-warning.w-100(id="checkout" type="button" style="max-width: 250px;") Get access $0.0069/hr
+                button.btn.btn-warning.w-100(id="checkout" type="button" style="max-width: 250px;") Get access for $0.0069/hr
               else
                 a.btn.btn-warning.w-100(type='button' id='checkout' href='/auth/discord' style="max-width: 250px;") Sign In
               img(src="images/wallets.png" height="50px")
