@@ -28,28 +28,18 @@ block content
                         i(class="bi bi-bell-fill") 
                         span Whats new?
                     // Modal
-                    #whatsNew.modal.fade(tabindex='-1' aria-labelledby='exampleModalLabel' aria-hidden='true')
+                    #whatsNew.modal.fade(tabindex='-1' aria-labelledby='changelogModal' aria-hidden='true')
                         .modal-dialog
                             .modal-content.modal-dialog-scrollable
                                 .modal-header
-                                    h1#exampleModalLabel.modal-title.fs-5 WUBOT Update - Version X.X.X
+                                    h1#changelogModal.modal-title.fs-5 WUBOT Update - Version X.X.X
                                     button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
                                 .modal-body
                                     ul 
-                                        li New Features:
-                                            ul 
-                                                li Feature 1: Description of the new feature and its benefits.
-                                                li Feature 2: Description of the new feature and its benefits.
                                         li Enhancements:
                                             ul 
-                                                li Enhancements 1: Description of the new Enhancements and its benefits.
-                                                li Enhancements 2: Description of the new Enhancements and its benefits.
-                                        li Bug Fixes:
-                                            ul 
-                                                li Bug Fix 1: Description of the resolved bug and its impact on the software.
-                                                li Bug Fix 2: Description of the resolved bug and its impact on the software.
-                                .modal-footer
-                                    button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
+                                                li Made minor tweaks and improvements to the UI.
+                                                li Implemented translations for all menu options and alerts.
         .row.row-cols-1.row-cols-md-2.g-4.my-3
             .col
                 a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_IMAGES_PART1.pdf" target="_blank")
