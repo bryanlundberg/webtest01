@@ -33,11 +33,9 @@ html(lang='en' data-bs-theme='light')
           .d-none.d-sm-block.text-end
             .d-flex.align-items-center.justify-content-center
               i.mx-2.text-bg-dark.d-block(id="iconTheme" class="bi bi-brightness-high-fill")
-
               div 
                 div(class="vr d-none d-lg-flex h-100 mx-lg-2 text-white")
                 hr(class="d-lg-none my-2 text-white-50")
-
               .flex-shrink-0.dropdown
                 a(href="#" class="text-light d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false")
                   if (user.avatar)
@@ -57,7 +55,6 @@ html(lang='en' data-bs-theme='light')
                     a.dropdown-item(href='/logout') 
                       i(class="bi bi-door-open-fill")
                       span Logout
-
     else
       nav.navbar.navbar-expand-lg.bg-transparent
         .container-fluid.d-flex.justify-content-between
@@ -65,12 +62,10 @@ html(lang='en' data-bs-theme='light')
             a.navbar-brand.d-flex.align-items-center(href='/')
               img(src="../images/logo.png" width="56px" height="48px" alt='website logos')
               span.p-0.m-0.bodyLanding.fs-2 WUBOT
-
             div
               div(class="vr d-none d-lg-flex h-100 mx-lg-2")
               hr(class="d-lg-none my-2 text-white-50")
             i.mx-2.d-block(id="iconTheme" class="bi bi-brightness-high-fill")
-
           button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNavAltMarkup' aria-controls='navbarNavAltMarkup' aria-expanded='false' aria-label='Toggle navigation')
             span.navbar-toggler-icon
         #navbarNavAltMarkup.collapse.navbar-collapse

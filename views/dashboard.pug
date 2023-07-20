@@ -7,11 +7,11 @@ block content
                 .card.mb-3.bg-body-tertiary
                     if (user.avatar)
                         if (user.avatar.substring(0,2) === 'a_')
-                            img.profile-border-img.m-2.mx-auto(width="128px" height="128px" src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif')
+                            img.profile-border-img.m-2.mx-auto(width="128px" height="128px" src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.gif' alt='Miniature profile picture working as a navigation menu')
                         else
-                            img.profile-border-img.m-2.mx-auto(width="128px" height="128px" src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png')
+                            img.profile-border-img.m-2.mx-auto(width="128px" height="128px" src='https://cdn.discordapp.com/avatars/'+user.discordId+'/'+user.avatar+'.png' alt='Miniature profile picture working as a navigation menu')
                     else
-                        img.profile-border-img.m-2.mx-auto(src='images/discordblue.png')
+                        img.profile-border-img.m-2.mx-auto(src='images/discordblue.png' alt='Miniature profile picture working as a navigation menu')
                     .card-header.fw-bold.text-center Account details
                     .card-body.fw-bold
                         p UserId: 
@@ -38,7 +38,6 @@ block content
                                 option(value='2592000000') 30 Day
                         .col-12
                             button.btn.btn-dark(type='submit') Submit
-
             .col-sm-12.col-md-12.col-lg-8
                 .card.mb-3.bg-body-tertiary
                     .card-header.d-flex.justify-content-between.align-items-center
@@ -48,7 +47,6 @@ block content
                                 if !someToken
                                     option There's nothing here
                             label(for="token-list") Choose your token
-
                     .card-body.p-0
                         .row.row-cols-1.row-cols-sm-2.mx-2.my-2
                             div.col.d-flex.gap-2.justify-content-between 
@@ -72,12 +70,12 @@ block content
                             div.col.d-flex.gap-2.justify-content-between
                                 p Mined: 
                                 p $0.00
-                        #node-empty-tokens.p-3
+                        #node-empty-tokens.p-3.pb-1
                             if someToken
                                 .card.border-secondary-suttle.mb-3.text-center
                                     #token-header.card-header.text-start WUBOT -  0d 0h 0min [NaN/NaN/NaN - NaN/NaN/NaN]
                                     .card-body.d-flex
-                                        input#input-string-token.form-control(type='text' value='' aria-label='Disabled input example' disabled='' readonly='')
+                                        input#input-string-token.form-control(type='text' value='' aria-label='disabled input' disabled='' readonly='')
                                         button#copy-button.btn.d-flex.align-items-center.justify-content-center.gap-2.button-copy(data-bs-toggle="tooltip" data-bs-title="Copy to clipboard" role="button") 
                                             i#copy-icon(class="bi bi-clipboard")
                                         a#refresh-button.btn.d-flex.align-items-center.justify-content-center.button-refresh(data-bs-toggle="tooltip" data-bs-title="Refresh Token" role="button") 
@@ -87,7 +85,6 @@ block content
                                     span 
                                         a.link-info.link-underline.link-underline-opacity-0(href="/pricing") pricing 
                                     span  section.
-
     .pb-5
     script(src="./javascripts/dashboard.js")
     include footer.pug

@@ -1,14 +1,18 @@
-const urlRaw = 'https://waruniversebot.com/package.json'
+const url = window.location.origin
 
-document.addEventListener('DOMContentLoaded', async () => {
+const syncNews = async () => {
+  const request = await (await fetch(`${url}/news.txt`)).text()
+  document.querySelector('#news-body').innerHTML = request
+}
+
+const syncVersionInfo = async () => {
   try {
-    const url = await fetch(urlRaw)
-    const responseJson = await url.json()
-    document.querySelector('#botVersion').textContent = `${responseJson.lastVersion}`
-    document.querySelector('#imagesVersion').textContent = `${responseJson.imagesVersion}`
-    document.querySelector('#supportVersion').textContent = `${responseJson.supportVersion}`
-    document.querySelector('#lastUpdateVersion').textContent = `${responseJson.lastUpdateVersion}`
-    document.querySelector('#changelogModal').textContent = `WUBOT Update - Version ${responseJson.lastVersion}`
+    const data = await (await fetch(`${url}/package.json`)).json()
+    document.querySelector('#botVersion').textContent = `${data.lastVersion}`
+    document.querySelector('#imagesVersion').textContent = `${data.imagesVersion}`
+    document.querySelector('#supportVersion').textContent = `${data.supportVersion}`
+    document.querySelector('#lastUpdateVersion').textContent = `${data.lastUpdateVersion}`
+    document.querySelector('#changelogModal').textContent = `WUBOT Update - Version ${data.lastVersion}`
   } catch (error) {
     const botVersion = document.querySelector('#botVersion')
     const imagesVersion = document.querySelector('#imagesVersion')
@@ -19,6 +23,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     imagesVersion.textContent = 'Failed to sync version'
     supportVersion.textContent = 'Failed to sync version'
     lastUpdateVersion.textContent = 'Failed to sync with server'
-    changelogModal.textContent = '??.??.??'
+    changelogModal.textContent = 'Update - Version ??.??.??'
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await syncVersionInfo()
+    await syncNews()
+  } catch (error) {
+    console.log(error)
   }
 })
