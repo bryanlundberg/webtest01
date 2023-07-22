@@ -6,7 +6,7 @@ const urlRaw = 'https://waruniversebot.com/package.json'
 exports.verifyToken = async (req, res) => {
   try {
     const { tokenString, hwid } = req.params
-    const { totalCollections, totalKilledNPC, resourcesCollected, npcKilled } = req.body
+    const { totalCollections, totalKilledNPC, resourcesCollected, npcKilled, totalStats } = req.body
 
     const token = await Token.findOne({ token: tokenString })
 
@@ -36,6 +36,14 @@ exports.verifyToken = async (req, res) => {
       })
       token.npcKilled = JSON.stringify(npcKilledParsed)
       token.resourcesCollected = JSON.stringify(resourcesCollectedParsed)
+
+      const totalStatsParsed = JSON.parse(token.totalStats)
+      totalStatsParsed.userPlt += totalStats.userPlt
+      totalStatsParsed.userBtc += totalStats.userBtc
+      totalStatsParsed.userExp += totalStats.userExp
+      totalStatsParsed.userHnr += totalStats.userHnr
+
+      token.totalStats = JSON.stringify(totalStatsParsed)
       await token.save()
     }
 
