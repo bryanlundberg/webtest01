@@ -1,11 +1,13 @@
-const tokenForm = document.querySelector('#giveToken')
-if (tokenForm) {
-  tokenForm.addEventListener('submit', async (e) => {
-    const idUser = document.querySelector('#discordId').value
-    const duration = document.querySelector('#durationToken').value
-    const url = new URL(window.location.href)
-    await fetch(`${url.origin}/payment/custom/${idUser}/${duration}`, { method: 'POST' })
-  })
+const secondaryPanel = () => {
+  const tokenForm = document.querySelector('#giveToken')
+  if (tokenForm) {
+    tokenForm.addEventListener('submit', async (e) => {
+      const idUser = document.querySelector('#discordId').value
+      const duration = document.querySelector('#durationToken').value
+      const url = new URL(window.location.href)
+      await fetch(`${url.origin}/payment/custom/${idUser}/${duration}`, { method: 'POST' })
+    })
+  }
 }
 
 const getUserTokens = async () => {
@@ -28,12 +30,19 @@ const renderOptionsList = (tokens) => {
 
 const updateToken = (tokens) => {
   const choosedToken = document.querySelector('#token-list')
-  const stringToken = document.querySelector('#input-string-token')
-  const headerToken = document.querySelector('#token-header')
+
   for (let i = 0; i < tokens.length; i++) {
     if (choosedToken.value === tokens[i].token) {
-      headerToken.textContent = `${tokens[i].quality} - ${tokens[i].timeLeft} [${tokens[i].startTime} - ${tokens[i].endTime}]`
-      stringToken.value = `${tokens[i].token}`
+      document.querySelector('#token-header').textContent = `${tokens[i].quality} - ${tokens[i].timeLeft} [${tokens[i].startTime} - ${tokens[i].endTime}]`
+      document.querySelector('#input-string-token').value = `${tokens[i].token}`
+      document.querySelector('#total-npc').textContent = `${tokens[i].totalKilledNPC}`
+      document.querySelector('#total-collectables').textContent = `${tokens[i].totalCollections}`
+      const stats = JSON.parse(tokens[i].totalStats)
+      document.querySelector('#total-exp').textContent = `${stats.userExp.toLocaleString()}`
+      document.querySelector('#total-hnr').textContent = `${stats.userHnr.toLocaleString()}`
+      document.querySelector('#total-plt').textContent = `${stats.userPlt.toLocaleString()}`
+      document.querySelector('#total-btc').textContent = `${stats.userBtc.toLocaleString()}`
+      document.querySelector('#total-mined').textContent = `$${(0.0017 * (stats.userPlt)).toFixed(2)}`
     }
   }
 }
@@ -73,7 +82,9 @@ const refresh = async () => {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
+    secondaryPanel()
     const tokens = await getUserTokens()
+    console.log(tokens)
     renderOptionsList(tokens)
     updateToken(tokens)
     document.querySelector('#token-list').addEventListener('change', () => updateToken(tokens))
