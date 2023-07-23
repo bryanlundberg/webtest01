@@ -30,7 +30,6 @@ const renderOptionsList = (tokens) => {
 
 const updateToken = (tokens) => {
   const choosedToken = document.querySelector('#token-list')
-
   for (let i = 0; i < tokens.length; i++) {
     if (choosedToken.value === tokens[i].token) {
       document.querySelector('#token-header').textContent = `${tokens[i].quality} - ${tokens[i].timeLeft} [${tokens[i].startTime} - ${tokens[i].endTime}]`
@@ -84,7 +83,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     secondaryPanel()
     const tokens = await getUserTokens()
-    console.log(tokens)
     renderOptionsList(tokens)
     updateToken(tokens)
     document.querySelector('#token-list').addEventListener('change', () => updateToken(tokens))
