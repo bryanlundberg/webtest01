@@ -23,6 +23,26 @@ const tokenSchema = new Schema(
     hwid: {
       type: String,
       default: ''
+    },
+    totalCollections: {
+      type: Number,
+      default: 0
+    },
+    totalKilledNPC: {
+      type: Number,
+      default: 0
+    },
+    resourcesCollected: { // will need JSON stringify - parse
+      type: String,
+      default: '[{"name":"Bonus-box","amount":0},{"name":"Cerium","amount":0},{"name":"Mercury","amount":0},{"name":"Erbium","amount":0},{"name":"Piritid","amount":0},{"name":"Cargo-box","amount":0}]'
+    },
+    npcKilled: { // will need JSON stringify - parse
+      type: String,
+      default: '[{"name":"Hydro","amount":0},{"name":"Jenta","amount":0},{"name":"Mali","amount":0},{"name":"Plarion","amount":0},{"name":"Motron","amount":0},{"name":"Xeon","amount":0},{"name":"Bangoliour","amount":0},{"name":"Zavientos","amount":0},{"name":"Magmius","amount":0},{"name":"Raider","amount":0},{"name":"Pyramid-G1","amount":0},{"name":"Piramid-G2","amount":0}]'
+    },
+    totalStats: {
+      type: String,
+      default: '{"userPlt":0,"userBtc":0,"userExp":0,"userHnr":0}'
     }
   },
   {

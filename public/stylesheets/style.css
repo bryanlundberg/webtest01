@@ -1,6 +1,18 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css");
 
+.scale-down {
+  transform: scale(0.8);
+}
 .bg-image {
-  background-image: url('../images/blob-scene-haikei.svg');
+  background-image: url('../images/background.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-image-dark {
+  background-image: url('../images/backgrounfd.png');
+  background-size: cover;
+  background-position: center;
 }
 
 .lightning {
@@ -85,4 +97,9 @@
 
 .zoom-effect {
   animation: zoom 10s infinite;
+}
+
+.blur-nav {
+  backdrop-filter: blur(1.5rem);
+  background-color: transparent;
 }

@@ -1,165 +1,68 @@
 extends layout
 
-block content 
-  .container.pb-5
-    .row.row-cols-1.mb-3.text-center.my-5.justify-content-center
-      .col(style="max-width:400px;")
-        .card.mb-4.rounded-3.shadow-sm
-          .card-header.py-3
-            h4.my-0.fw-normal WUBOT Token
-          .card-body
-            h1.card-title.pricing-card-title
-              | $5
-              small.text-body-secondary.fw-light.fs-4 / 30 days
-            ul.list-unstyled.mt-3.mb-4
-              li 1 Account online
-            button.w-100.btn.btn-lg.btn-warning.rounded.rounded-5(type='button' id='checkout') 
-              span
-                svg.bi.bi-paypal(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
-                  path(d='M14.06 3.713c.12-1.071-.093-1.832-.702-2.526C12.628.356 11.312 0 9.626 0H4.734a.7.7 0 0 0-.691.59L2.005 13.509a.42.42 0 0 0 .415.486h2.756l-.202 1.28a.628.628 0 0 0 .62.726H8.14c.429 0 .793-.31.862-.731l.025-.13.48-3.043.03-.164.001-.007a.351.351 0 0 1 .348-.297h.38c1.266 0 2.425-.256 3.345-.91.379-.27.712-.603.993-1.005a4.942 4.942 0 0 0 .88-2.195c.242-1.246.13-2.356-.57-3.154a2.687 2.687 0 0 0-.76-.59l-.094-.061ZM6.543 8.82a.695.695 0 0 1 .321-.079H8.3c2.82 0 5.027-1.144 5.672-4.456l.003-.016c.217.124.4.27.548.438.546.623.679 1.535.45 2.71-.272 1.397-.866 2.307-1.663 2.874-.802.57-1.842.815-3.043.815h-.38a.873.873 0 0 0-.863.734l-.03.164-.48 3.043-.024.13-.001.004a.352.352 0 0 1-.348.296H5.595a.106.106 0 0 1-.105-.123l.208-1.32.845-5.214Z')
-              span   Pay with paypal
-        p.fs-6.text-secondary.my-1.text-center We also support Crypto & OXXO, contact us.
-    div.text-center.fst-italic With our Instant delivery System you won't have to wait in order to receive your token!
-    h2.display-6.text-center.mb-4.my-5 Features included
-    .table-responsive
-      table.table.text-center.table-hover
-        thead
-          tr
-            th(style='width: 60%;') 
-            th(style='width: 40%;') WUBOT
-        tbody
-          tr.table-dark
-            th.text-start(scope='row') General
-            td.text-dark
-          tr
-            td.text-start(scope='row') Custom working map [X-1,2,3,JV,5,6,7] (No cross T-1)
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Module: BOX
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Module: NPC
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Module: BOX + NPC
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Change to custom configuration [Attack, Repair, Run, Roam]
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Custom time, wait in portal after repair
-            td.text-dark 10 - 999 sec
-          tr
-            td.text-start(scope='row') Custom time, wait in base after revive
-            td.text-dark 10 - 999 sec
-          tr
-            td.text-start(scope='row') Custom death limit
-            td.text-dark 1 - 999
-          tr
-            td.text-start(scope='row') Run from enemies
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Border mode
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr.table-dark
-            th.text-start(scope='row') NPC
-            td.text-dark
-          tr
-            td.text-start(scope='row') Custom NPC to kill
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Custom NPC ammo
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Custom NPC range
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Custom NPC priority
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Keep distance shooting NPC
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Automatic avoid taken NPC
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr.table-dark
-            th.text-start(scope='row') Collection
-            td.text-dark
-
-          tr
-            td.text-start(scope='row') Custom choose box
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Automatic refinery
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Automatic enrichment (Lacers, Rockets, Shields, Engines)
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr.table-dark
-            th.text-start(scope='row') Webhook
-            td.text-dark
-          tr
-            td.text-start(scope='row') Custom interval time for notification
-            td.text-dark 10 - 999 sec
-          tr
-            td.text-start(scope='row') Phone notifications (Discord)
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr.table-dark
-            th.text-start(scope='row') Extras
-            td.text-dark
-          tr
-            td.text-start(scope='row') Multi language support
-            td.text-dark English, Español, Türkçe, Deutsch, Français, Русский, Português, Čeština, Italiano, Polski
-          tr
-            td.text-start(scope='row') Custom interval pauses
-            td.text-dark 10 - 120 min 
-          tr
-            td.text-start(scope='row') Custom time paused
-            td.text-dark 1 - 30 min
-          tr
-            td.text-start(scope='row') Automatic reconnect
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
-          tr
-            td.text-start(scope='row') Priority help access
-            td.text-dark
-              svg.bi.bi-check2(xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='currentColor' viewbox='0 0 16 16')
-                path(d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z')
+block content
+  .container-fluid
+    .my-4
+      h1.mb-3.text-center Simple no-tricks pricing 
+      p.mb-2.w-75.text-center.mx-auto One-time payment with manual renewals. No subscriptions or recurring charges, providing you with control and flexibility over your payments.
+    .d-grid.d-md-flex.container.my-5.rounded.rounded-4.border(style="max-width: 1138px;")
+      .row
+        .col-12.col-sm-12.col-md-12.col-lg-6.my-auto.p-0
+          .d-flex.flex-column.justify-content-center.ms-3.mb-3.mt-3
+            h3.mb-3 Token duration: 30 days
+            p.mb-2 War universe BOT (WUBOT), helps you maximize your daily earnings so you can grow your account for the day you are ready for galactic combat.
+          .d-flex.ms-3.gap-3.mb-2
+            div.align-middle.fw-semibold Whats included?
+            hr.flex-grow-1
+          .row.row-cols-2.row-cols-sm-2.ms-3.my-3
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Map traveler
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Custom Box Collector
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Automatic refinery
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Automatic enrichment
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Custom NPC Killer
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Custom NPC Priority
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Custom NPC range
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Custom delays
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Custom configurations
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Webhooks
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div Help access
+            div.col.d-flex.gap-2.align-items-center
+              i.fs-4(class="bi bi-check-lg text-warning")
+              div And much more!
+        .col-12.col-sm-12.col-md-12.col-lg-6.p-0.p-2
+          .h-100.border.border-1.rounded.rounded-4.bg-light-subtle.p-4
+            .w-75.h-100.mx-auto.d-flex.flex-column.align-items-center.justify-content-center
+              p.fs-5.fw-medium Single payment
+              p.fs-1.fw-bold $5 
+                span.fs-6 USD 
+              if (user)
+                button.btn.btn-warning.w-100(id="checkout" type="button" style="max-width: 250px;") Get access for $0.0069/hr
+              else
+                a.btn.btn-warning.w-100(type='button' id='checkout' href='/auth/discord' style="max-width: 250px;") Sign In
+              img(src="images/wallets.png" height="50px")
+              p.fs-6.text-center.fw-lighter With our Instant delivery System you won't have to wait!
   script(src='javascripts/payment.js')
   .p-5
   include footer.pug

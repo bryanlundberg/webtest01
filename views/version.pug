@@ -2,45 +2,102 @@ extends layout
 
 block content
     .container.mb-5
-        .card.bg-body-tertiary.mb-3.my-5
-            .card-header.fw-bold Bot status
-            .card-body
-                p Current status: 
-                    span.text-success.fw-bold Online
-                p Current bot version: 
-                    span.fw-bold(id='botVersion') 
-                p Required WU images version: 
-                    span.fw-bold(id='imagesVersion') 
-                p Supported game client version: 
-                    span.text-success.fw-bold(id='supportVersion') 
-                p Supported system: 
-                    span.fw-bold Windows 10 & Windows 11
-                p Previous update released on: 
-                    span.fw-bold(id='lastUpdateVersion')
-            .d-flex.justify-content-start.m-3
-                a.btn.btn-dark.d-flex.align-items-center.justify-content-center.gap-2(role="button" target="_blank" href='https://drive.google.com/drive/folders/1pIlWiX0PtAT01Hi8e7mep2iFUrFkfBsI?usp=sharing') 
-                    svg.bi.bi-google(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
-                        path(d='M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z')
-                    span.d-inline-block Download
-        .row
-            .col-12.col-sm-12.py-2.col-md-4
-                .border.border-2.rounded.rounded-3.bg-body-tertiary.p-2
-                    a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_IMAGES_PART1.pdf" target="_blank")
-                        h2 Guide 1/3
-                        img.img-fluid.d-block.mx-auto(style="height: 100px;" src="images/images_set.png", alt="miniature doing reference to a desktop")
-                        h3 Configure client
-            .col-12.col-sm-12.py-2.col-md-4
-                .border.border-2.rounded.rounded-3.bg-body-tertiary.p-2
-                    a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_INGAME_PART2.pdf" target="_blank")
-                        h2 Guide 2/3
-                        img.img-fluid.d-block.mx-auto(style="height: 100px;" src="images/ingame_settings.png", alt="miniature doing reference to settings")
-                        h3 In-game settings
-            .col-12.col-sm-12.py-2.col-md-4
-                .border.border-2.rounded.rounded-3.bg-body-tertiary.p-2
-                    a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_WEBHOOK_PART3.pdf" target="_blank")
-                        h2 Guide 3/3 (Optional)
-                        img.img-fluid.d-block.mx-auto(style="height: 100px;" src="images/webhook_notifications.png", alt="miniature doing reference to notifications")
-                        h3 Webhooks
-    .py-3
+        div 
+            .card.bg-body-tertiary.mb-3.my-5
+                .card-header.fw-bold Bot status
+                .card-body
+                    p Current status: 
+                        span.text-success.fw-bold Online
+                    p Current bot version: 
+                        span.fw-bold(id='botVersion') 
+                    p Required WU images version: 
+                        span.fw-bold(id='imagesVersion') 
+                    p Supported game client version: 
+                        span.text-success.fw-bold(id='supportVersion') 
+                    p Supported system: 
+                        span.fw-bold Windows 10 & Windows 11
+                    p Previous update released on: 
+                        span.fw-bold(id='lastUpdateVersion')
+                .d-flex.justify-content-start.m-3.gap-3
+                    a.btn.btn-secondary.d-flex.align-items-center.justify-content-center.gap-2(role="button" target="_blank" href='https://drive.google.com/drive/folders/1pIlWiX0PtAT01Hi8e7mep2iFUrFkfBsI?usp=sharing') 
+                        svg.bi.bi-google(xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewbox='0 0 16 16')
+                            path(d='M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z')
+                        span.d-inline-block Download
+                    // Button trigger modal
+                    button.btn.btn-primary(type='button' data-bs-toggle='modal' data-bs-target='#whatsNew')
+                        i(class="bi bi-bell-fill") 
+                        span Whats new?
+                    // Modal
+                    #whatsNew.modal.fade(tabindex='-1' aria-labelledby='changelogModal' aria-hidden='true')
+                        .modal-dialog
+                            .modal-content.modal-dialog-scrollable
+                                .modal-header
+                                    h1#changelogModal.modal-title.fs-5 WUBOT Update - Version X.X.X
+                                    button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+                                .modal-body
+                                    #news-body
+        .row.row-cols-1.row-cols-md-2.g-4.my-3
+            .col
+                a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_IMAGES_PART1.pdf" target="_blank")
+                    .card.bg-body-tertiary
+                        h2.card-header Setup Client 1/4
+                        .card-body
+                            img.img-fluid.d-block.mx-auto.rounded.rounded-4.shadow-lg(style="max-height: 250px;" src="images/Screenshot_5.png", alt="miniature doing reference to a client configuration")
+            .col
+                a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_INGAME_PART2.pdf" target="_blank")
+                    .card.bg-body-tertiary
+                        h2.card-header In-game Settings 2/4
+                        .card-body
+                            img.img-fluid.d-block.mx-auto.rounded.rounded-4.shadow-lg(style="max-height: 250px;" src="images/Screenshot_6.png", alt="miniature doing reference to in-game settings")
+            .col
+                a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_WEBHOOK_PART3.pdf" target="_blank")
+                    .card.bg-body-tertiary
+                        h2.card-header Webhooks 3/4 (Optional)
+                        .card-body
+                            img.img-fluid.d-block.mx-auto.rounded.rounded-4(style="max-height: 250px;" src="images/cel2.png", alt="miniature doing reference to notifications")
+            .col
+                a.text-center.link-offset-2.link-underline.link-underline-opacity-0.link-dark(href="https://waruniversebot.com/WUBOT_VM_PART4.pdf" target="_blank")
+                    .card.bg-body-tertiary
+                        h2.card-header Bot in Background (VM) 4/4 (Optional)
+                        .card-body
+                            img.img-fluid.d-block.mx-auto.rounded.rounded-4.shadow-lg(style="max-height: 250px;" src="images/Screenshot_7.png", alt="miniature doing reference to bot in a virtual machine (VM)")
+    .py-5
     include footer.pug
-    script(src='javascripts/version.js')
+    script. 
+        const url = window.location.origin
+
+        const syncNews = async () => {
+        const request = await (await fetch(`${url}/news.txt`)).text()
+        document.querySelector('#news-body').innerHTML = request
+        }
+
+        const syncVersionInfo = async () => {
+        try {
+            const data = await (await fetch(`${url}/package.json`)).json()
+            document.querySelector('#botVersion').textContent = `${data.lastVersion}`
+            document.querySelector('#imagesVersion').textContent = `${data.imagesVersion}`
+            document.querySelector('#supportVersion').textContent = `${data.supportVersion}`
+            document.querySelector('#lastUpdateVersion').textContent = `${data.lastUpdateVersion}`
+            document.querySelector('#changelogModal').textContent = `WUBOT Update - Version ${data.lastVersion}`
+        } catch (error) {
+            const botVersion = document.querySelector('#botVersion')
+            const imagesVersion = document.querySelector('#imagesVersion')
+            const supportVersion = document.querySelector('#supportVersion')
+            const lastUpdateVersion = document.querySelector('#lastUpdateVersion')
+            const changelogModal = document.querySelector('#changelogModal')
+            botVersion.textContent = 'Failed to sync version'
+            imagesVersion.textContent = 'Failed to sync version'
+            supportVersion.textContent = 'Failed to sync version'
+            lastUpdateVersion.textContent = 'Failed to sync with server'
+            changelogModal.textContent = 'Update - Version ??.??.??'
+        }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            await syncVersionInfo()
+            await syncNews()
+        } catch (error) {
+            console.log(error)
+        }
+        })
