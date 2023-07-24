@@ -15,7 +15,6 @@ exports.verifyToken = async (req, res) => {
     }
 
     if (typeof (token.totalCollections) !== 'number') { // Just whatever to generate default values
-      console.log('asdsds')
       token.totalCollections = 0
       token.totalKilledNPC = 0
       token.npcKilled = '[{"name":"Hydro","amount":0},{"name":"Jenta","amount":0},{"name":"Mali","amount":0},{"name":"Plarion","amount":0},{"name":"Motron","amount":0},{"name":"Xeon","amount":0},{"name":"Bangoliour","amount":0},{"name":"Zavientos","amount":0},{"name":"Magmius","amount":0},{"name":"Raider","amount":0},{"name":"Pyramid-G1","amount":0},{"name":"Piramid-G2","amount":0}]'
