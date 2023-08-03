@@ -33,7 +33,7 @@ html(lang='en' data-bs-theme='light')
                 a.nav-link(class="text-light link-underline link-underline-opacity-0" href='/faq') Logout
           .d-none.d-sm-block.text-end
             .d-flex.align-items-center.justify-content-center
-              i.mx-2.text-bg-dark.d-block(id="iconTheme" class="bi bi-brightness-high-fill")
+              i.mx-2.text-bg-dark.d-block(id="iconTheme" class="bi bi-brightness-high-fill" style="cursor: pointer;")
               div 
                 div(class="vr d-none d-lg-flex h-100 mx-lg-2 text-white")
                 hr(class="d-lg-none my-2 text-white-50")
@@ -49,7 +49,7 @@ html(lang='en' data-bs-theme='light')
 
                 ul.dropdown-menu.text-small.shadow.dropdown-menu-end
                   li
-                    a.dropdown-item(href='https://discord.gg/BxZNT2jesN' target='_blank')
+                    a.dropdown-item(href='https://discord.gg/c8bGVzXtDH' target='_blank')
                       i(class="bi bi-discord") 
                       span Join discord
                   li
@@ -66,7 +66,7 @@ html(lang='en' data-bs-theme='light')
             div
               div(class="vr d-none d-lg-flex h-100 mx-lg-2")
               hr(class="d-lg-none my-2 text-white-50")
-            i.mx-2.d-block(id="iconTheme" class="bi bi-brightness-high-fill")
+            i.mx-2.d-block(id="iconTheme" class="bi bi-brightness-high-fill" style="cursor: pointer;")
           button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNavAltMarkup' aria-controls='navbarNavAltMarkup' aria-expanded='false' aria-label='Toggle navigation')
             span.navbar-toggler-icon
         #navbarNavAltMarkup.collapse.navbar-collapse
@@ -76,4 +76,3 @@ html(lang='en' data-bs-theme='light')
             a.nav-link(href='/faq') FAQ
             a.nav-link(href='/auth/discord') Login
     block content
-    include footer.pug
